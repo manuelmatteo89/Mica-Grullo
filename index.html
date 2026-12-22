@@ -29,6 +29,11 @@ input[type=search]{width:100%;min-height:56px;border:2px solid #e3d9bd;border-ra
 .small{font-size:14px;color:#666;line-height:1.45}.warn{background:#FFF3CD;border-radius:16px;padding:14px 16px;line-height:1.45;margin:12px 0}
 code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;font-size:14px}
 .navrow{display:flex;gap:10px}.navrow .btn{flex:1}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:3px solid #e3d9bd;border-radius:24px;padding:22px;margin:12px 0;cursor:pointer;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.choice .bigphone{font-size:54px;line-height:1}.choice h3{font-size:28px;margin:10px 0 6px}.choice p{font-size:17px;line-height:1.45;color:#333;margin:0}
+.choice.suggested{border-color:#F5C542}.choice.selected{border-color:#C62828}
+.badge{display:inline-block;background:#C62828;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:5px 10px;margin-top:12px}
+.badge.soft{background:#f3ecd8;color:#555}
 </style></head><body><main>
 
 <section class="page" id="p-welcome">
@@ -43,12 +48,30 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 
 <section class="page" id="p-how">
 <h2>Come funziona</h2>
-<div class="card"><div class="num">1</div><div><h3>Spegni l'auto</h3><p>Il Bluetooth della tua Aygo si disconnette dall'iPhone: è il segnale che hai parcheggiato. Non devi ricordarti niente.</p></div></div>
-<div class="card"><div class="num">2</div><div><h3>L'app controlla la via</h3><p>L'iPhone prende la posizione e questa pagina la confronta coi tratti di pulizia strade del dataset ufficiale Comune di Firenze / Alia.</p></div></div>
+<div class="card"><div class="num">1</div><div><h3>Spegni l'auto</h3><p>Il Bluetooth dell'auto, o del trasmettitore in auto, si disconnette dal telefono: è il segnale che hai parcheggiato. Non devi ricordarti niente.</p></div></div>
+<div class="card"><div class="num">2</div><div><h3>L'app controlla la via</h3><p>Il telefono prende la posizione e la confronta coi tratti di pulizia strade del dataset ufficiale Comune di Firenze / Alia.</p></div></div>
 <div class="card"><div class="num">3</div><div><h3>Ti avvisa subito</h3><p>Rosso: divieto in vigore o entro 12 ore, spostala ora. Giallo: pulizia entro 48 ore, non lasciarla qui. Verde: puoi restare.</p></div></div>
 <div class="spacer"></div>
-<button class="btn" onclick="startConfig()">Configura l'automatismo</button>
+<button class="btn" onclick="showPhoneChoice()">Scegli il tuo telefono</button>
 <div class="navrow"><button class="btn secondary" onclick="show('p-welcome')">Indietro</button><button class="btn ghost" onclick="show('p-main')">Salta per ora</button></div>
+</section>
+
+<section class="page" id="p-phone">
+<h2>Che telefono hai?</h2>
+<p class="desc">La configurazione cambia in base al telefono. Scegli il tuo: la scelta resta salvata su questo dispositivo e puoi cambiarla quando vuoi.</p>
+<button class="choice" id="choice-android" onclick="choosePhone('android')">
+<div class="bigphone">🤖</div><h3>Android</h3>
+<p>App dedicata con avviso automatico allo spegnimento dell'auto, tramite Bluetooth dell'auto o trasmettitore.</p>
+<span class="badge soft" id="badge-android" style="display:none"></span>
+</button>
+<button class="choice" id="choice-iphone" onclick="choosePhone('iphone')">
+<div class="bigphone">🍎</div><h3>iPhone</h3>
+<p>Automatismo con Comandi Rapidi e Bluetooth dell'auto o trasmettitore: allo spegnimento si apre questa pagina col verdetto.</p>
+<span class="badge soft" id="badge-iphone" style="display:none"></span>
+</button>
+<div class="spacer"></div>
+<button class="btn secondary" onclick="show('p-main');manualCheck()">Intanto usa il controllo manuale web</button>
+<div class="navrow"><button class="btn secondary" onclick="show('p-how')">Indietro</button><button class="btn ghost" onclick="show('p-main')">Salta per ora</button></div>
 </section>
 
 <section class="page" id="p-config">
@@ -64,7 +87,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 
 <section class="page" id="p-done">
 <div class="bigicon">✅</div><h2 class="center">Tutto pronto!</h2>
-<p class="desc center">Da ora, ogni volta che parcheggi e spegni l'Aygo, dopo una quindicina di secondi ti si apre questa pagina con il verdetto. Se l'iPhone è bloccato potrebbe chiederti di sbloccarlo o mostrarti una notifica da toccare.</p>
+<p class="desc center" id="donetext"></p>
 <div class="spacer"></div>
 <button class="btn" onclick="show('p-main');manualCheck()">Prova subito il controllo manuale</button>
 <button class="btn secondary" onclick="show('p-main')">Vai all'app</button>
@@ -80,7 +103,8 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <input type="search" id="q" placeholder="Es. Via dei della Robbia" oninput="searchStreet(this.value)" autocomplete="off">
 <div id="results"></div>
 <div class="warn">⚠️ Strumento informativo: la segnaletica sul posto prevale sempre. Dati ufficiali Comune di Firenze / Alia (CC BY-NC-SA 4.0), incorporati in questa pagina: nessun dato viene inviato a server.</div>
-<button class="btn secondary" onclick="startConfig()">Rivedi la configurazione iPhone</button>
+<button class="btn secondary" id="reviewbtn" onclick="startConfig()">Rivedi la configurazione</button>
+<button class="btn ghost" onclick="showPhoneChoice()">Cambia telefono (Android / iPhone)</button>
 </section>
 </main>
 
@@ -6432,33 +6456,81 @@ function searchStreet(q){q=q.trim().toLowerCase();const box=$('results');if(q.le
  const seen=new Map();for(const seg of loadDataset()){if(seg.street.toLowerCase().includes(q)){const k=seg.street+'|'+seg.week+'|'+seg.day+'|'+seg.from;if(!seen.has(k))seen.set(k,seg);if(seen.size>=12)break;}}
  box.innerHTML=[...seen.values()].map((s,i)=>'<button class="result" data-i="'+i+'"><strong>'+titleCase(s.street)+'</strong><br><span class="small">'+describe(s)+'</span></button>').join('')||'<p class="small">Nessuna via trovata.</p>';
  box.querySelectorAll('.result').forEach((el,i)=>el.onclick=()=>{const s=[...seen.values()][i];renderVerdict(verdict(s,NaN,new Date()),[]);window.scrollTo(0,0);});}
-/* ---------- configurazione iPhone ---------- */
+/* ---------- scelta telefono e configurazione ---------- */
 const baseUrl=location.href.split('?')[0].split('#')[0];
-const STEPS=[
-['🚗','Verifica il Bluetooth della Aygo','Il Bluetooth della tua Aygo si collega già da solo all\'iPhone, perfetto. Ora verifica lo spegnimento: auto accesa e iPhone collegato, spegni l\'auto, resta seduta dentro e guarda in Impostazioni → Bluetooth: il nome della Aygo deve passare a "Non collegato" entro pochi secondi. Se resta collegato, serve un trasmettitore Bluetooth FM da presa accendisigari come segnale.'],
-['⚡','Apri Comandi Rapidi','Apri l\'app Comandi Rapidi dell\'iPhone e tocca la scheda Automazione in basso.'],
-['➕','Nuova automazione','Tocca Nuova automazione (o il + in alto) e scegli Bluetooth dall\'elenco.'],
-['📶','Scegli la tua Aygo','In Dispositivo scegli il Bluetooth della tua Aygo. Togli la spunta da "È collegato" e mettila su "Non è collegato": è lo spegnimento dell\'auto a far partire il controllo.'],
-['▶️','Esegui immediatamente','Scegli "Esegui immediatamente", così non devi confermare ogni volta. Poi tocca Avanti e "Nuova automazione vuota".'],
-['📍','Attesa e posizione','Aggiungi in ordine: Attendi 15 secondi, poi Ottieni posizione attuale. L\'attesa evita falsi allarmi per soste brevissime. Assicurati che la localizzazione precisa per Comandi Rapidi sia attiva.'],
-['🧭','Latitudine e longitudine','Aggiungi due volte Ottieni dettagli posizione: la prima impostata su Latitudine, la seconda su Longitudine.'],
-['🔗','Costruisci l\'indirizzo','Aggiungi l\'azione Testo e incolla il modello qui sotto, inserendo le variabili Latitudine e Longitudine dove vedi le parentesi quadre.'],
-['🌐','Apri la pagina','Aggiungi URL (input: il Testo) e poi Apri URL (input: l\'URL). Tocca Fine: configurazione completata.']];
-let step=0;
-function startConfig(){step=0;renderStep();show('p-config');}
-function renderStep(){const s=STEPS[step];$('stepmeta').textContent='Passo '+(step+1)+' di '+STEPS.length;
- $('bar').style.width=((step+1)/STEPS.length*100)+'%';$('stepicon').textContent=s[0];$('steptitle').textContent=s[1];$('stepbody').textContent=s[2];
- $('nextbtn').textContent=step===STEPS.length-1?'Fatto':'Avanti';
- $('stepextra').innerHTML=step===7?'<div class="card"><div><p><code id="tpl">'+baseUrl+'?lat=[Latitudine]&amp;lon=[Longitudine]&amp;auto=1&amp;src=iphone</code></p><button class="btn secondary" onclick="copyTpl()">Copia il modello</button></div></div>':'';}
+function detectedPhone(){const ua=navigator.userAgent||'';
+ if(/iPhone|iPad|iPod/i.test(ua))return'iphone';
+ if(/Android/i.test(ua))return'android';
+ return null;}
+function savedPhone(){try{const v=localStorage.getItem('mica-grullo-phone');return(v==='android'||v==='iphone')?v:null;}catch(e){return null;}}
+function currentPhone(){return savedPhone()||detectedPhone()||'iphone';}
+function showPhoneChoice(){const det=detectedPhone(),saved=savedPhone();
+ for(const t of['android','iphone']){const card=$('choice-'+t),badge=$('badge-'+t);
+  card.classList.toggle('suggested',det===t);
+  card.classList.toggle('selected',saved===t);
+  if(saved===t){badge.textContent='Scelta salvata';badge.style.display='inline-block';}
+  else if(det===t){badge.textContent='Consigliato per questo telefono';badge.style.display='inline-block';}
+  else badge.style.display='none';}
+ show('p-phone');}
+function choosePhone(t){try{localStorage.setItem('mica-grullo-phone',t);}catch(e){}
+ updateMainButtons();startConfig(t);}
+function updateMainButtons(){const t=savedPhone();
+ $('reviewbtn').textContent=t?('Rivedi la configurazione '+(t==='android'?'Android':'iPhone')):'Rivedi la configurazione';}
+const STEPS_IPHONE=[
+['🚗','Prima verifica in auto','Siediti in auto con iPhone in mano. Accendi l\'auto e aspetta che il telefono si colleghi al Bluetooth dell\'auto o del trasmettitore. Poi spegni l\'auto e resta seduto. Tocca Impostazioni, poi Bluetooth. Devi vedere il nome dell\'auto o del trasmettitore passare a "Non collegato" entro pochi secondi. Se resta "Collegato", o la tua auto non ha il Bluetooth, usa un trasmettitore Bluetooth FM da presa accendisigari, senza batteria interna: si spegne con la chiave.'],
+['⚡','Apri Comandi Rapidi','Cerca sul telefono l\'app Comandi Rapidi e aprila. In basso tocca la parola Automazione. Devi vedere una pagina con le automazioni, anche vuota. Se non trovi l\'app, scorri verso il basso dalla schermata principale e scrivi Comandi Rapidi nella ricerca.'],
+['➕','Crea una nuova automazione','Tocca Nuova automazione, oppure il segno + in alto a destra. Poi tocca la voce Bluetooth. Se non vedi Bluetooth, scorri l\'elenco verso il basso: è tra le voci di partenza dell\'automazione.'],
+['📶','Scegli il dispositivo','Tocca Dispositivo e scegli il nome della tua auto, oppure il nome del trasmettitore in auto. Poi togli la spunta da "È collegato" e mettila su "Non è collegato". Devi vedere la spunta solo su "Non è collegato": così il controllo parte quando spegni l\'auto.'],
+['▶️','Falla partire da sola','Tocca "Esegui immediatamente". Poi tocca Avanti in alto a destra e scegli "Nuova automazione vuota". Devi vedere una pagina vuota dove aggiungere azioni. Se non vedi "Esegui immediatamente", torna indietro di una schermata: è nella stessa pagina della scelta Bluetooth.'],
+['📍','Aggiungi attesa e posizione','Tocca Aggiungi azione. Cerca Attendi e aggiungila, imposta 15 secondi. Poi tocca di nuovo Aggiungi azione, cerca "Ottieni posizione attuale" e aggiungila. Devi vedere le due azioni in quest\'ordine: prima Attendi, poi posizione. Se l\'iPhone chiede la posizione, consenti la posizione precisa.'],
+['🧭','Aggiungi latitudine e longitudine','Tocca Aggiungi azione, cerca "Ottieni dettagli posizione" e aggiungila. Tocca la parola Dettaglio e scegli Latitudine. Ripeti uguale una seconda volta e scegli Longitudine. Devi vedere due azioni: una con Latitudine, una con Longitudine.'],
+['🔗','Incolla l\'indirizzo','Tocca Aggiungi azione, cerca Testo e aggiungila. Copia il modello qui sotto col pulsante, poi incollalo nella casella Testo. Dove vedi [Latitudine] e [Longitudine], cancella la parentesi e inserisci le variabili Latitudine e Longitudine dalla barra sopra la tastiera. Devi vedere l\'indirizzo con le due variabili colorate, senza parentesi quadre.'],
+['🌐','Apri la pagina e salva','Tocca Aggiungi azione, cerca URL e aggiungila: deve prendere il Testo appena creato. Tocca Aggiungi azione, cerca "Apri URL" e aggiungila: deve prendere l\'URL. Infine tocca Fine in alto a destra. Devi tornare all\'elenco Automazione e vedere la tua automazione attiva. Da ora, quando spegni l\'auto, dopo circa 15 secondi si apre la pagina col verdetto.']];
+const STEPS_ANDROID=[
+['⬇️','Scarica l\'app','Tocca il pulsante giallo "Scarica l\'app Android" qui sotto. Devi vedere partire il download del file mica-grullo-2.0.apk. Se il browser chiede conferma per scaricare, tocca Scarica comunque. A download finito tocca la notifica, oppure apri l\'app File e vai in Download.'],
+['📦','Installa il file','Tocca il file mica-grullo-2.0.apk. Se Android chiede il permesso di installare da questa fonte, tocca Impostazioni, attiva Consenti e torna indietro. Se compare un avviso di Play Protect, tocca "Altre informazioni" e poi "Installa comunque": è normale, perché l\'app non viene dal Play Store. Devi vedere alla fine il pulsante Apri.'],
+['👋','Apri e tocca Inizia','Apri l\'app dalla schermata principale: icona gialla con carro attrezzi barrato. Tocca Inizia, poi leggi Come funziona e tocca Avanti. Devi arrivare alla prima richiesta di permesso. Se perdi il filo, chiudi e riapri l\'app: la configurazione riprende da dove eri.'],
+['🔔','Consenti le notifiche','Tocca il pulsante per attivare le notifiche e poi Consenti nella finestra di Android. Devi vedere il segno di spunta o la parola Fatto. Se tocchi per sbaglio Non consentire, vai in Impostazioni, App, Mica Grullo, Notifiche e attiva Mostra notifiche.'],
+['📶','Scegli auto o trasmettitore','Consenti il Bluetooth quando Android lo chiede. Poi scegli dall\'elenco il nome della tua auto, oppure il trasmettitore Bluetooth in auto. Deve essere un dispositivo che si spegne quando giri la chiave: la disconnessione dice all\'app che hai parcheggiato. Se non vedi il nome, accendi l\'auto, aspetta che il telefono si colleghi e riprova.'],
+['📍','Posizione precisa, sempre','Tocca per attivare la posizione e scegli Precisa. Alla richiesta successiva scegli "Consenti sempre". Devi vedere entrambe le scelte attive: l\'app deve controllare la via anche a schermo spento, appena scendi dall\'auto. La posizione resta sul telefono. Se hai scelto solo "Mentre usi l\'app", correggi in Impostazioni, App, Mica Grullo, Autorizzazioni, Posizione.'],
+['🔋','Batteria senza restrizioni','Tocca per aprire le impostazioni batteria e scegli Senza restrizioni, oppure Non ottimizzare. Devi vedere l\'app esclusa dal risparmio batteria, così Android non la blocca e l\'avviso arriva subito. Se non trovi la voce, cerca Batteria nelle Impostazioni del telefono e poi Mica Grullo.'],
+['✅','Fai la prova vera','Prima prova il controllo manuale dove parcheggi di solito e confronta il verdetto col cartello. Poi la prova vera: parcheggia, spegni l\'auto, scendi e aspetta circa un minuto. Devi ricevere la notifica col verdetto: rosso, giallo o verde. Se non arriva, riapri l\'app e controlla che tutti i permessi siano con la spunta.']];
+
+let step=0,activePhone='iphone';
+function activeSteps(){return activePhone==='android'?STEPS_ANDROID:STEPS_IPHONE;}
+function startConfig(t){activePhone=(t==='android'||t==='iphone')?t:currentPhone();step=0;renderStep();show('p-config');}
+function renderStep(){const steps=activeSteps(),s=steps[step];
+ $('stepmeta').textContent=(activePhone==='android'?'Android':'iPhone')+' · Passo '+(step+1)+' di '+steps.length;
+ $('bar').style.width=((step+1)/steps.length*100)+'%';$('stepicon').textContent=s[0];$('steptitle').textContent=s[1];$('stepbody').textContent=s[2];
+ $('nextbtn').textContent=step===steps.length-1?'Fatto':'Avanti';
+ let extra='';
+ if(activePhone==='iphone'&&step===7)extra='<div class="card"><div><p><code id="tpl">'+baseUrl+'?lat=[Latitudine]&amp;lon=[Longitudine]&amp;auto=1&amp;src=iphone</code></p><button class="btn secondary" onclick="copyTpl()">Copia il modello</button></div></div>';
+ if(activePhone==='android'&&step===0)extra='<button class="btn" onclick="downloadApk()">Scarica l\'app Android</button><p class="small center" id="dlmsg"></p><button class="btn secondary" onclick="show(\'p-main\');manualCheck()">Usa intanto il controllo manuale web</button>';
+ $('stepextra').innerHTML=extra;}
+
+function downloadApk(){const m=$('dlmsg');if(m)m.textContent='Preparo il download…';
+ fetch('mica-grullo-2.0.apk.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
+  const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+  const a=document.createElement('a');a.href=url;a.download='mica-grullo-2.0.apk';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-grullo-2.0.apk.';
+ }).catch(()=>{if(m)m.textContent='Download non riuscito: controlla la connessione e riprova.';});}
 function copyTpl(){const t=baseUrl+'?lat=[Latitudine]&lon=[Longitudine]&auto=1&src=iphone';
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Modello copiato. Incollalo nell\'azione Testo e sostituisci le parentesi con le variabili.'));}
-function nextStep(){if(step<STEPS.length-1){step++;renderStep();}else show('p-done');}
-function prevStep(){if(step>0){step--;renderStep();}else show('p-how');}
+function nextStep(){const steps=activeSteps();
+ if(step<steps.length-1){step++;renderStep();}
+ else{$('donetext').textContent=activePhone==='android'
+  ?'Da ora, ogni volta che parcheggi e spegni l\'auto, l\'app Android controlla la via e ti manda una notifica col verdetto. Confronta le prime volte il verdetto coi cartelli sul posto.'
+  :'Da ora, ogni volta che parcheggi e spegni l\'auto, dopo una quindicina di secondi ti si apre questa pagina con il verdetto. Se l\'iPhone è bloccato potrebbe chiederti di sbloccarlo o mostrarti una notifica da toccare.';
+  show('p-done');}}
+function prevStep(){if(step>0){step--;renderStep();}else showPhoneChoice();}
 /* ---------- avvio ---------- */
 (function(){const q=new URLSearchParams(location.search);
  const num=s=>s===null?NaN:parseFloat(String(s).replace(',','.'));
  const lat=num(q.get('lat')),lon=num(q.get('lon'));
  if(q.get('auto')==='1'&&isFinite(lat)&&isFinite(lon)){show('p-main');checkAt(lat,lon);}
  else if(q.get('auto')==='1'){show('p-main');manualCheck();}
- else show('p-welcome');})();
+ else show('p-welcome');updateMainButtons();})();
 </script></body></html>
