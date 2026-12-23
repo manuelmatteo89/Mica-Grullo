@@ -27,7 +27,7 @@ h1{font-size:42px;margin:14px 0 4px;letter-spacing:-.5px}h2{font-size:32px;margi
 input[type=search]{width:100%;min-height:56px;border:2px solid #e3d9bd;border-radius:16px;padding:14px 16px;font-size:18px;background:#fff}
 .result{width:100%;text-align:left;background:#fff;border:0;border-radius:16px;padding:15px 16px;margin:7px 0;font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer}
 .small{font-size:14px;color:#666;line-height:1.45}.warn{background:#FFF3CD;border-radius:16px;padding:14px 16px;line-height:1.45;margin:12px 0}
-.req{background:#FFF3CD;border:2px solid #F5C542;border-radius:18px;padding:14px 16px;line-height:1.45;margin:14px 0 4px;font-size:16px;color:#333;text-align:center}.req strong{color:#C62828}
+.req{background:#FFF3CD;border:2px solid #F5C542;border-radius:18px;padding:14px 18px 14px 42px;line-height:1.5;margin:14px 0 4px;font-size:17px;color:#333;text-align:left}.req li{margin:0 0 8px;padding-left:4px}.req li:last-child{margin-bottom:0}.req li::marker{font-weight:900;color:#C62828}
 code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;font-size:14px}
 .navrow{display:flex;gap:10px}.navrow .btn{flex:1}
 .choice{display:block;width:100%;text-align:left;background:#fff;border:3px solid #e3d9bd;border-radius:24px;padding:22px;margin:12px 0;cursor:pointer;box-shadow:0 3px 14px rgba(0,0,0,.07)}
@@ -55,11 +55,9 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <h1 class="center">Mica Grullo</h1>
 <p class="sub center">Pulizia delle strade Firenze</p>
 <p class="desc center">Stanco di un sistema che fa cassa sulle dimenticanze invece di aiutare i cittadini? Appena spegni l'auto, l'app controlla la via in cui hai parcheggiato e ti avvisa subito se la pulizia strade è in arrivo. Nessun account, nessun costo: i dati restano sul tuo telefono.</p>
-<p class="req"><strong>Bluetooth e posizione sempre attivi:</strong> il Bluetooth rileva lo spegnimento, la posizione rileva la via.</p>
+<ol class="req"><li>Attiva <strong>Bluetooth</strong> e <strong>GPS</strong> del telefono.</li><li>Assicurati che il telefono si colleghi automaticamente al Bluetooth dell'auto quando la accendi e si scolleghi quando la spegni.</li></ol>
 <div class="spacer"></div>
 <button class="btn" onclick="showPhoneChoice()">Inizia: scegli il tuo telefono</button>
-<button class="btn secondary" onclick="showInstructions()">Istruzioni in lista numerata</button>
-<button class="btn ghost" onclick="show('p-main')">Salta la configurazione</button>
 </section>
 
 <section class="page" id="p-phone">
@@ -135,11 +133,11 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <div class="phonepick" role="group" aria-label="Scegli il tuo telefono"><button class="btn secondary" id="pick-android" aria-pressed="false" onclick="selectInstructionPhone('android')">Android</button><button class="btn secondary" id="pick-iphone" aria-pressed="false" onclick="selectInstructionPhone('iphone')">iPhone</button></div>
 <p class="small center" id="picknote"></p>
 
-<h3>1. Cosa fa</h3>
+<h3>1. Prima di iniziare</h3>
 <ol>
-<li>Controlla la via a Firenze coi dati ufficiali Comune di Firenze / Alia.</li>
-<li>Avvisa allo spegnimento dell'auto: rosso, giallo o verde.</li>
-<li>Gratuita, senza account. Bluetooth e posizione sempre attivi.</li>
+<li>Attiva <strong>Bluetooth</strong> e <strong>GPS</strong> del telefono.</li>
+<li>Assicurati che il telefono si colleghi automaticamente al Bluetooth dell'auto quando la accendi e si scolleghi quando la spegni.</li>
+<li>Controlla la via a Firenze coi dati ufficiali Comune di Firenze / Alia: avviso rosso, giallo o verde allo spegnimento.</li>
 </ol>
 
 <h3>2. Scegli il telefono</h3>
