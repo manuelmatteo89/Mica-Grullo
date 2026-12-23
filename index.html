@@ -84,7 +84,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <p class="desc" id="howintro"></p>
 <div class="card"><div class="num">1</div><div><h3 id="how1title">Configuri una volta</h3><ol class="cardlist" id="how1"><li>Segui i passi qui sotto, una volta sola.</li></ol></div></div>
 <div class="card"><div class="num">2</div><div><h3>Allo spegnimento</h3><ol class="cardlist" id="how2"><li>La via viene confrontata coi dati ufficiali Comune di Firenze / Alia.</li></ol></div></div>
-<div class="card"><div class="num">3</div><div><h3>Leggi il verdetto</h3><ol class="cardlist" id="how3"><li>Rosso: sposta l'auto ora.</li><li>Giallo: pulizia entro 48 ore, non lasciarla qui a lungo.</li><li>Verde: puoi restare.</li></ol></div></div>
+<div class="card"><div class="num">3</div><div><h3>Leggi il verdetto</h3><ol class="cardlist" id="how3"><li>Rosso: divieto in vigore o pulizia entro 6 ore, sposta l'auto ora.</li><li>Giallo: pulizia entro 24 ore, non lasciarla qui a lungo.</li><li>Verde: nessuna pulizia nelle prossime 24 ore, puoi restare.</li></ol></div></div>
 <div class="spacer"></div>
 <button class="btn" id="howstart" onclick="startConfig(activePhone)">Inizia la configurazione</button>
 </section>
@@ -6435,7 +6435,7 @@ function nextWindow(r,now){let d=new Date(now);d.setDate(d.getDate()-1);
  for(let i=0;i<80;i++){if(matches(r,d)){const s=atTime(d,r.from);let e=atTime(d,r.to);if(e<=s)e.setDate(e.getDate()+1);if(e>now)return[s,e];}d.setDate(d.getDate()+1);}
  const f=new Date(now.getTime()+30*864e5);return[f,new Date(f.getTime()+6*36e5)];}
 function verdict(r,dist,now){const[s,e]=nextWindow(r,now);const inP=now>=s&&now<e;const h=(s-now)/36e5;
- const traffic=(inP||h<=12)?'red':(h<=48?'yellow':'green');
+ const traffic=(inP||h<=6)?'red':(h<=24?'yellow':'green');
  return{rule:r,dist,start:s,end:e,traffic,inProgress:inP};}
 /* ---------- geometria ---------- */
 function distSeg(lat,lon,a,b){const mLat=111320,mLon=111320*Math.cos(lat*Math.PI/180);
@@ -6501,7 +6501,7 @@ function showHow(t){activePhone=(t==='android'||t==='iphone')?t:currentPhone();
  $('how1title').textContent=a?'Installi l\'app':'Crei l\'automazione';
  $('how1').innerHTML=a?'<li>Scarichi e installi Mica Grullo.</li><li>Nell\'app consenti notifiche, Bluetooth, posizione sempre e batteria senza restrizioni.</li><li>Nell\'app scegli il Bluetooth dell\'auto.</li>':'<li>In Comandi Rapidi crei un\'automazione Bluetooth.</li><li>La imposti su \'Non è collegato\' ed \'Esegui immediatamente\'.</li><li>Aggiungi attesa, posizione e apertura di questa pagina.</li>';
  $('how2').innerHTML=a?'<li>L\'app rileva lo spegnimento, anche a schermo spento.</li><li>Controlla la via coi dati ufficiali Comune di Firenze / Alia.</li>':'<li>Comandi Rapidi parte da solo.</li><li>Dopo circa 15 secondi si apre questa pagina e controlla la via.</li>';
- $('how3').innerHTML=a?'<li>Ricevi la notifica col verdetto.</li><li>Rosso: sposta ora. Giallo: entro 48 ore. Verde: puoi restare.</li>':'<li>Se iPhone è bloccato, sbloccalo o tocca la notifica.</li><li>Rosso: sposta ora. Giallo: entro 48 ore. Verde: puoi restare.</li>';
+ $('how3').innerHTML=a?'<li>Ricevi la notifica col verdetto.</li><li>Rosso: entro 6 ore, sposta ora. Giallo: entro 24 ore. Verde: nessuna pulizia nelle prossime 24 ore.</li>':'<li>Se iPhone è bloccato, sbloccalo o tocca la notifica.</li><li>Rosso: entro 6 ore, sposta ora. Giallo: entro 24 ore. Verde: nessuna pulizia nelle prossime 24 ore.</li>';
  $('howstart').textContent='Inizia la configurazione '+(a?'Android':'iPhone');
  show('p-how');}
 function reviewConfig(){const t=savedPhone();if(t)startConfig(t);else show('p-before');}
@@ -6555,7 +6555,7 @@ const STEPS_ANDROID=[
  'Se richiesto, tocca Scarica comunque.',
  'Apri il download dalla notifica o da File > Download.']],
 ['📦','Installa il file',[
- 'Tocca mica-grullo-2.0.apk.',
+ 'Tocca mica-grullo-2.1.apk.',
  'Se richiesto, consenti l\'installazione da questa fonte.',
  'Play Protect: Altre informazioni > Installa comunque.',
  'Tocca Apri.']],
@@ -6598,13 +6598,13 @@ function renderStep(){const steps=activeSteps(),s=steps[step];
  $('stepextra').innerHTML=extra;}
 
 function downloadApk(){const m=$('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-grullo-2.0.apk.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
+ fetch('mica-grullo-2.1.apk.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
   const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  const a=document.createElement('a');a.href=url;a.download='mica-grullo-2.0.apk';document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=url;a.download='mica-grullo-2.1.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
-  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-grullo-2.0.apk.';
+  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-grullo-2.1.apk.';
  }).catch(()=>{if(m)m.textContent='Download non riuscito: controlla la connessione e riprova.';});}
 function copyTpl(){const t=baseUrl+'?lat=[Latitudine]&lon=[Longitudine]&auto=1&src=iphone';
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Modello copiato. Incollalo nell\'azione Testo e sostituisci le parentesi con le variabili.'));}
