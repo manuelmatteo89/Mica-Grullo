@@ -39,14 +39,8 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 .badge{display:inline-block;background:#C62828;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:5px 10px;margin-top:12px}
 .badge.soft{background:#f3ecd8;color:#555}
 
-.instructions h3{font-size:23px;margin:26px 0 8px;color:#C62828}
-.instructions ol{margin:8px 0 0;padding-left:30px}
-.instructions li{font-size:17px;line-height:1.5;color:#333;margin:0 0 12px;padding-left:4px}
-.instructions li::marker{font-weight:900;color:#C62828}
-.instructions strong{color:#1c1c1c}
 .steplist{text-align:left;margin:10px auto 0;padding-left:34px;max-width:480px}.steplist li{font-size:18px;line-height:1.5;color:#333;margin:0 0 14px;padding-left:4px}.steplist li::marker{font-weight:900;color:#C62828;font-size:20px}
 .cardlist{margin:4px 0 0;padding-left:26px}.cardlist li{line-height:1.45;color:#333;margin:0 0 8px}.cardlist li::marker{font-weight:900;color:#C62828}
-.phonepick{display:flex;gap:10px;margin:14px 0 4px}.phonepick .btn{flex:1;margin:0}.phonepick .btn[aria-pressed="true"]{background:#C62828;color:#fff}.instr-phone{background:#fff;border:3px solid #F5C542;border-radius:22px;padding:4px 18px 14px;margin:18px 0}.instr-phone h3{margin-top:18px}
 .verdictlist{list-style:none;padding-left:0!important}
 .verdictlist li{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .dot{flex:0 0 22px;width:22px;height:22px;border-radius:50%;margin-top:2px}
@@ -85,7 +79,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 </section>
 
 <section class="page" id="p-how">
-<div class="topbar"><button class="backbtn" onclick="showPhoneChoice()" aria-label="Indietro: cambia telefono">← Indietro</button></div>
+<div class="topbar"><button class="backbtn" onclick="showPhoneChoice()" aria-label="Indietro">← Indietro</button></div>
 <h2 id="howtitle">Come funziona</h2>
 <p class="desc" id="howintro">Solo il percorso del tuo telefono.</p>
 <div class="card"><div class="num">1</div><div><h3>Spegni l'auto</h3><ol class="cardlist" id="how1"><li>Parcheggia e spegni l'auto.</li><li>Il Bluetooth dell'auto o del trasmettitore si disconnette dal telefono.</li><li>È il segnale che hai parcheggiato: non devi ricordarti niente.</li></ol></div></div>
@@ -93,7 +87,6 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <div class="card"><div class="num">3</div><div><h3>Ti avvisa subito</h3><ol class="cardlist" id="how3"><li>Rosso: sposta l'auto ora.</li><li>Giallo: pulizia entro 48 ore, non lasciarla qui a lungo.</li><li>Verde: puoi restare.</li></ol></div></div>
 <div class="spacer"></div>
 <button class="btn" id="howstart" onclick="startConfig(activePhone)">Inizia la configurazione</button>
-<button class="btn secondary" onclick="showInstructions()">Istruzioni in lista numerata</button>
 </section>
 
 <section class="page" id="p-config">
@@ -127,98 +120,10 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <h2 style="font-size:23px;margin-top:22px">Privacy e avvertenze</h2>
 <p class="small">Nessun account, nessun costo e nessun tracciamento: la posizione e le tue scelte restano sul tuo telefono e non vengono inviate a server. Mica Grullo è uno strumento informativo gratuito basato sui dati ufficiali Comune di Firenze / Alia (CC BY-NC-SA 4.0): la segnaletica sul posto, anche temporanea, prevale sempre e non c'è nessuna garanzia di assenza di multe o rimozioni. In caso di dubbio, guarda il cartello.</p>
 <p class="small">© 2026 Manuel Matteo. Nome Mica Grullo, icona, testi e codice riservati: nessuna licenza di riuso senza permesso scritto.</p>
-<button class="btn secondary" onclick="showInstructions()">Istruzioni in lista numerata</button>
 <button class="btn secondary" id="reviewbtn" onclick="reviewConfig()">Rivedi la configurazione</button>
 <button class="btn ghost" onclick="showPhoneChoice()">Cambia telefono (Android / iPhone)</button>
 </section>
 
-<section class="page instructions" id="p-instructions">
-<div class="topbar"><button class="backbtn" onclick="show('p-welcome')" aria-label="Indietro">← Indietro</button></div>
-<h2>Istruzioni in lista numerata</h2>
-<p class="desc">Scegli il telefono: la lista mostra solo il suo percorso.</p>
-<div class="phonepick" role="group" aria-label="Scegli il tuo telefono"><button class="btn secondary" id="pick-android" aria-pressed="false" onclick="selectInstructionPhone('android')">Android</button><button class="btn secondary" id="pick-iphone" aria-pressed="false" onclick="selectInstructionPhone('iphone')">iPhone</button></div>
-<p class="small center" id="picknote"></p>
-
-<h3>1. Prima di cominciare</h3>
-<ol>
-<li>Tocca <strong>Inizia</strong>.</li>
-<li>Attiva <strong>Bluetooth</strong> e <strong>GPS</strong> del telefono.</li>
-<li>Assicurati che il telefono si colleghi automaticamente al Bluetooth dell'auto quando la accendi e si scolleghi quando la spegni.</li>
-<li>Tocca <strong>Avanti</strong>.</li>
-</ol>
-
-<h3>2. Scegli il telefono</h3>
-<ol>
-<li>Scegli <strong>Android</strong> o <strong>iPhone</strong>.</li>
-<li>Segui solo quel percorso.</li>
-</ol>
-
-<div class="instr-phone" id="instr-android">
-<h3 id="instr-android-title">3. Configurazione Android</h3>
-<ol>
-<li>Tocca <strong>Scarica l'app Android</strong>.</li>
-<li>Apri <strong>mica-grullo-2.0.apk</strong> da Download e installa.</li>
-<li>Play Protect: <strong>Altre informazioni > Installa comunque</strong>.</li>
-<li>Apri l'app, tocca <strong>Inizia</strong>.</li>
-<li>Consenti <strong>notifiche</strong>.</li>
-<li>Consenti <strong>Bluetooth</strong> e scegli auto o trasmettitore che si spegne con la chiave.</li>
-<li>Posizione: <strong>Precisa > Consenti sempre</strong>.</li>
-<li>Batteria: <strong>Senza restrizioni</strong>.</li>
-<li>Prova vera: spegni l'auto, aspetta circa 1 minuto, controlla la notifica.</li>
-</ol>
-</div>
-
-<div class="instr-phone" id="instr-iphone">
-<h3 id="instr-iphone-title">3. Configurazione iPhone</h3>
-<ol>
-<li>Accendi l'auto, aspetta il collegamento Bluetooth, spegni l'auto.</li>
-<li>Controlla in <strong>Impostazioni > Bluetooth</strong>: deve risultare <strong>Non collegato</strong>.</li>
-<li>Se resta collegato: usa un trasmettitore Bluetooth FM da accendisigari senza batteria interna.</li>
-<li>Apri <strong>Comandi Rapidi > Automazione</strong>.</li>
-<li><strong>Nuova automazione > Bluetooth > Dispositivo</strong>: scegli auto o trasmettitore.</li>
-<li>Spunta solo <strong>Non è collegato</strong>.</li>
-<li>Tocca <strong>Esegui immediatamente > Avanti > Nuova automazione vuota</strong>.</li>
-<li>Aggiungi <strong>Attendi: 15 secondi</strong>.</li>
-<li>Aggiungi <strong>Ottieni posizione attuale</strong> (posizione precisa).</li>
-<li>Aggiungi <strong>Ottieni dettagli posizione > Latitudine</strong>, poi di nuovo <strong>> Longitudine</strong>.</li>
-<li>Aggiungi <strong>Testo</strong>: incolla il modello della configurazione guidata, sostituisci le parentesi con le variabili.</li>
-<li>Aggiungi <strong>URL</strong>, poi <strong>Apri URL</strong>, tocca <strong>Fine</strong>.</li>
-</ol>
-</div>
-
-<h3 id="sec-park">4. Quando parcheggi</h3>
-<ol>
-<li>Spegni l'auto.</li>
-<li>Android: leggi la notifica. iPhone: leggi la pagina che si apre.</li>
-<li>Controlla via, verdetto e prossima pulizia.</li>
-</ol>
-
-<h3 id="sec-colors">5. Colori</h3>
-<ol class="verdictlist">
-<li><span class="dot red"></span><span><strong>Rosso: sposta ora.</strong> Divieto in vigore o entro 12 ore.</span></li>
-<li><span class="dot yellow"></span><span><strong>Giallo: non lasciarla a lungo.</strong> Pulizia entro 48 ore.</span></li>
-<li><span class="dot green"></span><span><strong>Verde: puoi restare.</strong> Nessuna pulizia entro 48 ore.</span></li>
-</ol>
-
-<h3 id="sec-noalert">6. Se l'avviso non arriva</h3>
-<ol>
-<li>Aspetta circa 1 minuto.</li>
-<li>Controlla disconnessione Bluetooth allo spegnimento.</li>
-<li>Android: verifica notifiche, Bluetooth, posizione sempre, batteria senza restrizioni.</li>
-<li>iPhone: verifica automazione attiva, solo <strong>Non è collegato</strong>, <strong>Esegui immediatamente</strong>.</li>
-<li>Usa <strong>Ho parcheggiato qui</strong> e confronta col cartello.</li>
-</ol>
-
-<h3 id="sec-privacy">7. Privacy e avvertenze</h3>
-<ol>
-<li>Nessun account, nessun tracciamento: dati sul telefono.</li>
-<li>Dati Comune di Firenze / Alia, CC BY-NC-SA 4.0.</li>
-<li><strong>La segnaletica sul posto prevale sempre.</strong> Nessuna garanzia su multe o rimozioni.</li>
-</ol>
-
-<button class="btn" onclick="startGuided()">Inizia la configurazione guidata</button>
-<div class="navrow"><button class="btn ghost" id="instr-main-btn" style="display:none" onclick="show('p-main')">Vai al controllo</button></div>
-</section>
 </main>
 
 <script type="text/plain" id="dataset">VIA DEL PERUGINO	seconda settimana	martedì	13:30	18:30	11.18754,43.77658;11.18784,43.77690;11.18847,43.77766;11.18849,43.77768
@@ -6577,7 +6482,7 @@ function detectedPhone(){const ua=navigator.userAgent||'';
  return null;}
 function savedPhone(){try{const v=localStorage.getItem('mica-grullo-phone');return(v==='android'||v==='iphone')?v:null;}catch(e){return null;}}
 function configDone(){try{const v=localStorage.getItem('mica-grullo-config-done');return v==='android'||v==='iphone';}catch(e){return false;}}
-function markConfigDone(){try{localStorage.setItem('mica-grullo-config-done',activePhone);}catch(e){}const b=$('instr-main-btn');if(b)b.style.display=configDone()?'block':'none';}
+function markConfigDone(){try{localStorage.setItem('mica-grullo-config-done',activePhone);}catch(e){}}
 function currentPhone(){return savedPhone()||detectedPhone()||'iphone';}
 function showPhoneChoice(){const det=detectedPhone(),saved=savedPhone();
  for(const t of['android','iphone']){const card=$('choice-'+t),badge=$('badge-'+t);
@@ -6597,20 +6502,7 @@ function showHow(t){activePhone=(t==='android'||t==='iphone')?t:currentPhone();
  $('how3').innerHTML=a?'<li>Ricevi la notifica col verdetto.</li><li>Rosso: sposta ora. Giallo: entro 48 ore. Verde: puoi restare.</li>':'<li>Si apre la pagina col verdetto dopo circa 15 secondi.</li><li>Se bloccato: sblocca o tocca la notifica.</li><li>Rosso: sposta ora. Giallo: entro 48 ore. Verde: puoi restare.</li>';
  $('howstart').textContent='Inizia la configurazione '+(a?'Android':'iPhone');
  show('p-how');}
-function showInstructions(){selectInstructionPhone(savedPhone()||detectedPhone()||'iphone',false);const b=$('instr-main-btn');if(b)b.style.display=configDone()?'block':'none';show('p-instructions');}
-function selectInstructionPhone(t,save=true){activePhone=(t==='android')?'android':'iphone';
- if(save){try{localStorage.setItem('mica-grullo-phone',activePhone);}catch(e){}updateMainButtons();}
- for(const x of['android','iphone']){$('instr-'+x).style.display=(x===activePhone)?'block':'none';
-  $('pick-'+x).setAttribute('aria-pressed',x===activePhone?'true':'false');}
- $('instr-android-title').textContent='3. Configurazione Android';
- $('instr-iphone-title').textContent='3. Configurazione iPhone';
- $('sec-park').textContent='4. Quando parcheggi';
- $('sec-colors').textContent='5. Significato dei colori';
- $('sec-noalert').textContent='6. Se l\'avviso non arriva';
- $('sec-privacy').textContent='7. Privacy e avvertenze';
- $('picknote').textContent='Percorso '+(activePhone==='android'?'Android':'iPhone')+'.';}
-function startGuided(){const t=savedPhone();if(t)startConfig(t);else show('p-before');}
-function reviewConfig(){const t=savedPhone();if(t)startConfig(t);else showPhoneChoice();}
+function reviewConfig(){const t=savedPhone();if(t)startConfig(t);else show('p-before');}
 function updateMainButtons(){const t=savedPhone();
  $('reviewbtn').textContent=t?('Rivedi la configurazione '+(t==='android'?'Android':'iPhone')):'Rivedi la configurazione';}
 const STEPS_IPHONE=[
