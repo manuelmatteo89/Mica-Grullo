@@ -30,6 +30,9 @@ input[type=search]{width:100%;min-height:56px;border:2px solid #e3d9bd;border-ra
 .req{background:#FFF3CD;border:2px solid #F5C542;border-radius:18px;padding:14px 18px 14px 42px;line-height:1.5;margin:14px 0 4px;font-size:17px;color:#333;text-align:left}.req li{margin:0 0 8px;padding-left:4px}.req li:last-child{margin-bottom:0}.req li::marker{font-weight:900;color:#C62828}
 code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;font-size:14px}
 .navrow{display:flex;gap:10px}.navrow .btn{flex:1}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;margin:0 0 6px}
+.backbtn{margin-left:auto;min-width:118px;min-height:52px;border:2px solid #e3d9bd;border-radius:999px;background:#fff;color:#111;font-size:17px;font-weight:800;padding:12px 18px;cursor:pointer;flex:0 0 auto}
+.backbtn:active{transform:scale(.99)}
 .phonechoices{display:flex;gap:14px;margin:18px 0}.choice{flex:1 1 0;display:block;width:auto;min-height:210px;text-align:center;background:#fff;border:3px solid #e3d9bd;border-radius:24px;padding:28px 12px;margin:0;cursor:pointer;box-shadow:0 3px 14px rgba(0,0,0,.07)}
 .choice .bigphone{font-size:72px;line-height:1}.choice h3{font-size:28px;margin:16px 0 8px}.choice .badge{display:inline-block}
 .choice.suggested{border-color:#F5C542}.choice.selected{border-color:#C62828}
@@ -55,13 +58,14 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <h1 class="center">Mica Grullo</h1>
 <p class="sub center">Pulizia delle strade Firenze</p>
 <p class="desc center">Stanco di un sistema che fa cassa sulle dimenticanze invece di aiutare i cittadini? Appena spegni l'auto, l'app controlla la via in cui hai parcheggiato e ti avvisa subito se la pulizia strade è in arrivo. Nessun account, nessun costo: i dati restano sul tuo telefono.</p>
-<ol class="req"><li>Attiva <strong>Bluetooth</strong> e <strong>GPS</strong> del telefono.</li><li>Assicurati che il telefono si colleghi automaticamente al Bluetooth dell'auto quando la accendi e si scolleghi quando la spegni.</li></ol>
 <div class="spacer"></div>
 <button class="btn" onclick="showPhoneChoice()">Inizia</button>
 </section>
 
 <section class="page" id="p-phone">
+<div class="topbar"><button class="backbtn" onclick="show('p-welcome')" aria-label="Indietro">← Indietro</button></div>
 <h2>Scegli il telefono</h2>
+<ol class="req"><li>Attiva <strong>Bluetooth</strong> e <strong>GPS</strong> del telefono.</li><li>Assicurati che il telefono si colleghi automaticamente al Bluetooth dell'auto quando la accendi e si scolleghi quando la spegni.</li></ol>
 <div class="phonechoices"><button class="choice" id="choice-android" onclick="choosePhone('android')">
 <div class="bigphone">🤖</div><h3>Android</h3>
 <span class="badge soft" id="badge-android" style="display:none"></span>
@@ -71,10 +75,10 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <span class="badge soft" id="badge-iphone" style="display:none"></span>
 </button></div>
 <div class="spacer"></div>
-<div class="navrow"><button class="btn secondary" onclick="show('p-welcome')">Indietro</button></div>
 </section>
 
 <section class="page" id="p-how">
+<div class="topbar"><button class="backbtn" onclick="showPhoneChoice()" aria-label="Indietro: cambia telefono">← Indietro</button></div>
 <h2 id="howtitle">Come funziona</h2>
 <p class="desc" id="howintro">Solo il percorso del tuo telefono.</p>
 <div class="card"><div class="num">1</div><div><h3>Spegni l'auto</h3><ol class="cardlist" id="how1"><li>Parcheggia e spegni l'auto.</li><li>Il Bluetooth dell'auto o del trasmettitore si disconnette dal telefono.</li><li>È il segnale che hai parcheggiato: non devi ricordarti niente.</li></ol></div></div>
@@ -83,18 +87,16 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <div class="spacer"></div>
 <button class="btn" id="howstart" onclick="startConfig(activePhone)">Inizia la configurazione</button>
 <button class="btn secondary" onclick="showInstructions()">Istruzioni in lista numerata</button>
-<div class="navrow"><button class="btn secondary" onclick="showPhoneChoice()">Indietro: cambia telefono</button></div>
 </section>
 
 <section class="page" id="p-config">
-<p class="stepmeta" id="stepmeta"></p><div class="progress"><i id="bar"></i></div>
+<div class="topbar"><p class="stepmeta" id="stepmeta" style="margin:0"></p><button class="backbtn" onclick="prevStep()" aria-label="Indietro">← Indietro</button></div><div class="progress"><i id="bar"></i></div>
 <div class="bigicon" id="stepicon"></div>
 <h2 class="center" id="steptitle"></h2>
 <div id="stepbody"></div>
 <div id="stepextra"></div>
 <div class="spacer"></div>
 <button class="btn" id="nextbtn" onclick="nextStep()">Avanti</button>
-<div class="navrow"><button class="btn secondary" onclick="prevStep()">Indietro</button></div>
 </section>
 
 <section class="page" id="p-done">
@@ -124,6 +126,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 </section>
 
 <section class="page instructions" id="p-instructions">
+<div class="topbar"><button class="backbtn" onclick="show('p-welcome')" aria-label="Indietro">← Indietro</button></div>
 <h2>Istruzioni in lista numerata</h2>
 <p class="desc">Scegli il telefono: la lista mostra solo il suo percorso.</p>
 <div class="phonepick" role="group" aria-label="Scegli il tuo telefono"><button class="btn secondary" id="pick-android" aria-pressed="false" onclick="selectInstructionPhone('android')">Android</button><button class="btn secondary" id="pick-iphone" aria-pressed="false" onclick="selectInstructionPhone('iphone')">iPhone</button></div>
@@ -207,7 +210,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 </ol>
 
 <button class="btn" onclick="startGuided()">Inizia la configurazione guidata</button>
-<div class="navrow"><button class="btn secondary" onclick="show('p-welcome')">Torna all'inizio</button><button class="btn ghost" id="instr-main-btn" style="display:none" onclick="show('p-main')">Vai al controllo</button></div>
+<div class="navrow"><button class="btn ghost" id="instr-main-btn" style="display:none" onclick="show('p-main')">Vai al controllo</button></div>
 </section>
 </main>
 
