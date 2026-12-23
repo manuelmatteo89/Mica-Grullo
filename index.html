@@ -59,13 +59,20 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <p class="sub center">Pulizia delle strade Firenze</p>
 <p class="desc center">Stanco di un sistema che fa cassa sulle dimenticanze invece di aiutare i cittadini? Appena spegni l'auto, l'app controlla la via in cui hai parcheggiato e ti avvisa subito se la pulizia strade è in arrivo. Nessun account, nessun costo: i dati restano sul tuo telefono.</p>
 <div class="spacer"></div>
-<button class="btn" onclick="showPhoneChoice()">Inizia</button>
+<button class="btn" onclick="show('p-before')">Inizia</button>
+</section>
+
+<section class="page" id="p-before">
+<div class="topbar"><button class="backbtn" onclick="show('p-welcome')" aria-label="Indietro">← Indietro</button></div>
+<h2>Prima di cominciare</h2>
+<ol class="req"><li>Attiva <strong>Bluetooth</strong> e <strong>GPS</strong> del telefono.</li><li>Assicurati che il telefono si colleghi automaticamente al Bluetooth dell'auto quando la accendi e si scolleghi quando la spegni.</li></ol>
+<div class="spacer"></div>
+<button class="btn" onclick="showPhoneChoice()">Avanti</button>
 </section>
 
 <section class="page" id="p-phone">
-<div class="topbar"><button class="backbtn" onclick="show('p-welcome')" aria-label="Indietro">← Indietro</button></div>
+<div class="topbar"><button class="backbtn" onclick="show('p-before')" aria-label="Indietro">← Indietro</button></div>
 <h2>Scegli il telefono</h2>
-<ol class="req"><li>Attiva <strong>Bluetooth</strong> e <strong>GPS</strong> del telefono.</li><li>Assicurati che il telefono si colleghi automaticamente al Bluetooth dell'auto quando la accendi e si scolleghi quando la spegni.</li></ol>
 <div class="phonechoices"><button class="choice" id="choice-android" onclick="choosePhone('android')">
 <div class="bigphone">🤖</div><h3>Android</h3>
 <span class="badge soft" id="badge-android" style="display:none"></span>
@@ -132,16 +139,16 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <div class="phonepick" role="group" aria-label="Scegli il tuo telefono"><button class="btn secondary" id="pick-android" aria-pressed="false" onclick="selectInstructionPhone('android')">Android</button><button class="btn secondary" id="pick-iphone" aria-pressed="false" onclick="selectInstructionPhone('iphone')">iPhone</button></div>
 <p class="small center" id="picknote"></p>
 
-<h3>1. Prima di iniziare</h3>
+<h3>1. Prima di cominciare</h3>
 <ol>
+<li>Tocca <strong>Inizia</strong>.</li>
 <li>Attiva <strong>Bluetooth</strong> e <strong>GPS</strong> del telefono.</li>
 <li>Assicurati che il telefono si colleghi automaticamente al Bluetooth dell'auto quando la accendi e si scolleghi quando la spegni.</li>
-<li>Controlla la via a Firenze coi dati ufficiali Comune di Firenze / Alia: avviso rosso, giallo o verde allo spegnimento.</li>
+<li>Tocca <strong>Avanti</strong>.</li>
 </ol>
 
 <h3>2. Scegli il telefono</h3>
 <ol>
-<li>Tocca <strong>Inizia</strong>.</li>
 <li>Scegli <strong>Android</strong> o <strong>iPhone</strong>.</li>
 <li>Segui solo quel percorso.</li>
 </ol>
@@ -6602,7 +6609,7 @@ function selectInstructionPhone(t,save=true){activePhone=(t==='android')?'androi
  $('sec-noalert').textContent='6. Se l\'avviso non arriva';
  $('sec-privacy').textContent='7. Privacy e avvertenze';
  $('picknote').textContent='Percorso '+(activePhone==='android'?'Android':'iPhone')+'.';}
-function startGuided(){const t=savedPhone();if(t)startConfig(t);else showPhoneChoice();}
+function startGuided(){const t=savedPhone();if(t)startConfig(t);else show('p-before');}
 function reviewConfig(){const t=savedPhone();if(t)startConfig(t);else showPhoneChoice();}
 function updateMainButtons(){const t=savedPhone();
  $('reviewbtn').textContent=t?('Rivedi la configurazione '+(t==='android'?'Android':'iPhone')):'Rivedi la configurazione';}
