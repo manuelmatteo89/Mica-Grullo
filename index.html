@@ -74,7 +74,6 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <span class="badge soft" id="badge-iphone" style="display:none"></span>
 </button>
 <div class="spacer"></div>
-<button class="btn secondary" onclick="show('p-main');manualCheck()">Intanto usa il controllo manuale web</button>
 <div class="navrow"><button class="btn secondary" onclick="show('p-welcome')">Indietro</button><button class="btn ghost" onclick="show('p-main')">Salta per ora</button></div>
 </section>
 
@@ -6693,7 +6692,7 @@ function renderStep(){const steps=activeSteps(),s=steps[step];
  $('nextbtn').textContent=step===steps.length-1?'Fatto':'Avanti';
  let extra='';
  if(activePhone==='iphone'&&step===7)extra='<div class="card"><div><p><code id="tpl">'+baseUrl+'?lat=[Latitudine]&amp;lon=[Longitudine]&amp;auto=1&amp;src=iphone</code></p><button class="btn secondary" onclick="copyTpl()">Copia il modello</button></div></div>';
- if(activePhone==='android'&&step===0)extra='<button class="btn" onclick="downloadApk()">Scarica l\'app Android</button><p class="small center" id="dlmsg"></p><button class="btn secondary" onclick="show(\'p-main\');manualCheck()">Usa intanto il controllo manuale web</button>';
+ if(activePhone==='android'&&step===0)extra='<button class="btn" onclick="downloadApk()">Scarica l\'app Android</button><p class="small center" id="dlmsg"></p>';
  $('stepextra').innerHTML=extra;}
 
 function downloadApk(){const m=$('dlmsg');if(m)m.textContent='Preparo il download…';
