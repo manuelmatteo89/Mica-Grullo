@@ -6422,7 +6422,11 @@ function describe(r){const w=r.week.toLowerCase().trim();let b;
  else if(w.startsWith('quinta'))b='5° '+r.day+' del mese';
  else b=r.week+', '+r.day;
  return b+', '+r.from+'–'+r.to;}
+function easterSunday(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da);}
+function isHoliday(d){const f=['1-1','6-1','25-4','1-5','2-6','24-6','15-8','4-10','1-11','8-12','25-12','26-12'];if(f.includes(d.getDate()+'-'+(d.getMonth()+1)))return true;const e=easterSunday(d.getFullYear()),em=new Date(e);em.setDate(em.getDate()+1);const key=x=>x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate();return key(d)===key(e)||key(d)===key(em);}
 function matches(r,d){if(d.getDay()!==DAYS[r.day.toLowerCase().trim()])return false;const w=r.week.toLowerCase().trim();
+ const monthly=['prima','seconda','terza','quarta','quinta'].some(x=>w.startsWith(x));
+ if(monthly&&d.getDay()!==0&&isHoliday(d))return false;
  if(w.startsWith('settimane dispari'))return d.getDate()%2===1;
  if(w.startsWith('settimane pari'))return d.getDate()%2===0;
  if(w.startsWith('tutte'))return true;
@@ -6556,7 +6560,7 @@ const STEPS_ANDROID=[
  'Se richiesto, tocca Scarica comunque.',
  'Apri il download dalla notifica o da File > Download.']],
 ['📦','Installa il file',[
- 'Tocca mica-grullo-2.2.apk.',
+ 'Tocca mica-grullo-2.3.apk.',
  'Se richiesto, consenti l\'installazione da questa fonte.',
  'Play Protect: Altre informazioni > Installa comunque.',
  'Tocca Apri.']],
@@ -6599,13 +6603,13 @@ function renderStep(){const steps=activeSteps(),s=steps[step];
  $('stepextra').innerHTML=extra;}
 
 function downloadApk(){const m=$('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-grullo-2.2.apk.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
+ fetch('mica-grullo-2.3.apk.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
   const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  const a=document.createElement('a');a.href=url;a.download='mica-grullo-2.2.apk';document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=url;a.download='mica-grullo-2.3.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
-  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-grullo-2.2.apk.';
+  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-grullo-2.3.apk.';
  }).catch(()=>{if(m)m.textContent='Download non riuscito: controlla la connessione e riprova.';});}
 function copyTpl(){const t=baseUrl+'?lat=[Latitudine]&lon=[Longitudine]&auto=1&src=iphone';
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Modello copiato. Incollalo nell\'azione Testo e sostituisci le parentesi con le variabili.'));}
