@@ -30,8 +30,8 @@ input[type=search]{width:100%;min-height:56px;border:2px solid #e3d9bd;border-ra
 .req{background:#FFF3CD;border:2px solid #F5C542;border-radius:18px;padding:14px 18px 14px 42px;line-height:1.5;margin:14px 0 4px;font-size:17px;color:#333;text-align:left}.req li{margin:0 0 8px;padding-left:4px}.req li:last-child{margin-bottom:0}.req li::marker{font-weight:900;color:#C62828}
 code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;font-size:14px}
 .navrow{display:flex;gap:10px}.navrow .btn{flex:1}
-.choice{display:block;width:100%;text-align:left;background:#fff;border:3px solid #e3d9bd;border-radius:24px;padding:22px;margin:12px 0;cursor:pointer;box-shadow:0 3px 14px rgba(0,0,0,.07)}
-.choice .bigphone{font-size:54px;line-height:1}.choice h3{font-size:28px;margin:10px 0 6px}.choice p{font-size:17px;line-height:1.45;color:#333;margin:0}
+.phonechoices{display:flex;gap:14px;margin:18px 0}.choice{flex:1 1 0;display:block;width:auto;min-height:210px;text-align:center;background:#fff;border:3px solid #e3d9bd;border-radius:24px;padding:28px 12px;margin:0;cursor:pointer;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.choice .bigphone{font-size:72px;line-height:1}.choice h3{font-size:28px;margin:16px 0 8px}.choice .badge{display:inline-block}
 .choice.suggested{border-color:#F5C542}.choice.selected{border-color:#C62828}
 .badge{display:inline-block;background:#C62828;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:5px 10px;margin-top:12px}
 .badge.soft{background:#f3ecd8;color:#555}
@@ -61,18 +61,15 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 </section>
 
 <section class="page" id="p-phone">
-<h2>Che telefono hai?</h2>
-<p class="desc">Scegli il telefono: vedrai solo le sue istruzioni.</p>
-<button class="choice" id="choice-android" onclick="choosePhone('android')">
+<h2>Scegli il telefono</h2>
+<div class="phonechoices"><button class="choice" id="choice-android" onclick="choosePhone('android')">
 <div class="bigphone">🤖</div><h3>Android</h3>
-<p>App dedicata con avviso automatico allo spegnimento dell'auto, tramite Bluetooth dell'auto o trasmettitore.</p>
 <span class="badge soft" id="badge-android" style="display:none"></span>
 </button>
 <button class="choice" id="choice-iphone" onclick="choosePhone('iphone')">
 <div class="bigphone">🍎</div><h3>iPhone</h3>
-<p>Automatismo con Comandi Rapidi e Bluetooth dell'auto o trasmettitore: allo spegnimento si apre questa pagina col verdetto.</p>
 <span class="badge soft" id="badge-iphone" style="display:none"></span>
-</button>
+</button></div>
 <div class="spacer"></div>
 <div class="navrow"><button class="btn secondary" onclick="show('p-welcome')">Indietro</button><button class="btn ghost" onclick="show('p-main')">Salta per ora</button></div>
 </section>
