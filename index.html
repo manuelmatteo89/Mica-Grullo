@@ -55,7 +55,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <h1 class="center">Mica Grullo</h1>
 <p class="sub center">Pulizia delle strade Firenze</p>
 <p class="desc center">Stanco di un sistema che fa cassa sulle dimenticanze invece di aiutare i cittadini? Appena spegni l'auto, l'app controlla la via in cui hai parcheggiato e ti avvisa subito se la pulizia strade è in arrivo. Nessun account, nessun costo: i dati restano sul tuo telefono.</p>
-<p class="req"><strong>Per l'avviso automatico servono Bluetooth e posizione sempre attivi:</strong> il Bluetooth capisce quando spegni l'auto, la posizione capisce in che via sei. La configurazione guidata ti fa attivare tutto in pochi passi.</p>
+<p class="req"><strong>Bluetooth e posizione sempre attivi:</strong> il Bluetooth rileva lo spegnimento, la posizione rileva la via.</p>
 <div class="spacer"></div>
 <button class="btn" onclick="showPhoneChoice()">Inizia: scegli il tuo telefono</button>
 <button class="btn secondary" onclick="showInstructions()">Istruzioni in lista numerata</button>
@@ -64,7 +64,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 
 <section class="page" id="p-phone">
 <h2>Che telefono hai?</h2>
-<p class="desc">Prima scegli il tuo telefono: subito dopo vedrai solo le istruzioni e la configurazione per Android oppure per iPhone, senza leggere quelle dell'altro. La scelta resta salvata su questo dispositivo e puoi cambiarla quando vuoi.</p>
+<p class="desc">Scegli il telefono: vedrai solo le sue istruzioni.</p>
 <button class="choice" id="choice-android" onclick="choosePhone('android')">
 <div class="bigphone">🤖</div><h3>Android</h3>
 <p>App dedicata con avviso automatico allo spegnimento dell'auto, tramite Bluetooth dell'auto o trasmettitore.</p>
@@ -82,9 +82,9 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 
 <section class="page" id="p-how">
 <h2 id="howtitle">Come funziona</h2>
-<p class="desc" id="howintro">Hai scelto il tuo telefono: qui sotto trovi solo come funziona per te, poi la configurazione guidata.</p>
+<p class="desc" id="howintro">Solo il percorso del tuo telefono.</p>
 <div class="card"><div class="num">1</div><div><h3>Spegni l'auto</h3><ol class="cardlist" id="how1"><li>Parcheggia e spegni l'auto.</li><li>Il Bluetooth dell'auto o del trasmettitore si disconnette dal telefono.</li><li>È il segnale che hai parcheggiato: non devi ricordarti niente.</li></ol></div></div>
-<div class="card"><div class="num">2</div><div><h3>L'app controlla la via</h3><ol class="cardlist"><li>Il telefono prende la posizione GPS.</li><li>La confronta coi tratti di pulizia strade del dataset ufficiale Comune di Firenze / Alia.</li><li>Trova via, regola e prossima pulizia.</li></ol></div></div>
+<div class="card"><div class="num">2</div><div><h3>L'app controlla la via</h3><ol class="cardlist"><li>Posizione GPS confrontata col dataset ufficiale Comune di Firenze / Alia.</li><li>Via, regola e prossima pulizia.</li></ol></div></div>
 <div class="card"><div class="num">3</div><div><h3>Ti avvisa subito</h3><ol class="cardlist" id="how3"><li>Rosso: sposta l'auto ora.</li><li>Giallo: pulizia entro 48 ore, non lasciarla qui a lungo.</li><li>Verde: puoi restare.</li></ol></div></div>
 <div class="spacer"></div>
 <button class="btn" id="howstart" onclick="startConfig(activePhone)">Inizia la configurazione</button>
@@ -131,92 +131,85 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 
 <section class="page instructions" id="p-instructions">
 <h2>Istruzioni in lista numerata</h2>
-<p class="desc">Prima scegli il tuo telefono qui sotto: la lista mostra la configurazione del telefono scelto. Puoi cambiare scelta in qualsiasi momento con questi due pulsanti.</p>
+<p class="desc">Scegli il telefono: la lista mostra solo il suo percorso.</p>
 <div class="phonepick" role="group" aria-label="Scegli il tuo telefono"><button class="btn secondary" id="pick-android" aria-pressed="false" onclick="selectInstructionPhone('android')">Android</button><button class="btn secondary" id="pick-iphone" aria-pressed="false" onclick="selectInstructionPhone('iphone')">iPhone</button></div>
 <p class="small center" id="picknote"></p>
 
-<h3>1. Cosa fa Mica Grullo</h3>
+<h3>1. Cosa fa</h3>
 <ol>
-<li><strong>Controlla la via dove parcheggi a Firenze</strong> usando i dati ufficiali Comune di Firenze / Alia sulla pulizia delle strade.</li>
-<li><strong>Ti avvisa quando spegni l'auto</strong>, senza che tu debba ricordarti di registrare la sosta.</li>
-<li><strong>Ti mostra un verdetto semplice</strong>: rosso, giallo o verde, con via, regola e prossima pulizia.</li>
-<li><strong>È gratuita e senza account</strong>: posizione e scelte restano sul tuo telefono.</li>
-<li><strong>Per l'avviso automatico servono Bluetooth e posizione sempre attivi</strong>: il Bluetooth capisce quando spegni l'auto, la posizione capisce in che via sei. La configurazione guidata ti fa attivare tutto in pochi passi.</li>
+<li>Controlla la via a Firenze coi dati ufficiali Comune di Firenze / Alia.</li>
+<li>Avvisa allo spegnimento dell'auto: rosso, giallo o verde.</li>
+<li>Gratuita, senza account. Bluetooth e posizione sempre attivi.</li>
 </ol>
 
-<h3>2. Scegli il tuo telefono</h3>
+<h3>2. Scegli il telefono</h3>
 <ol>
-<li>Tocca <strong>Inizia: scegli il tuo telefono</strong> nella prima schermata.</li>
-<li>Scegli subito <strong>Android</strong> se hai un telefono Android, oppure <strong>iPhone</strong> se hai un iPhone: viene prima delle istruzioni dettagliate.</li>
-<li>Leggi <strong>Come funziona</strong> per il telefono scelto, poi tocca <strong>Inizia la configurazione</strong>.</li>
-<li>Segui una sola configurazione: quella del telefono che hai scelto. Se cambi telefono, usa <strong>Cambia telefono</strong> nella schermata principale.</li>
+<li>Tocca <strong>Inizia: scegli il tuo telefono</strong>.</li>
+<li>Scegli <strong>Android</strong> o <strong>iPhone</strong>.</li>
+<li>Segui solo quel percorso.</li>
 </ol>
 
 <div class="instr-phone" id="instr-android">
 <h3 id="instr-android-title">3. Configurazione Android</h3>
 <ol>
-<li>Tocca <strong>Scarica l'app Android</strong> e aspetta che il download finisca.</li>
-<li>Apri il file <strong>mica-grullo-2.0.apk</strong> da Download e installa l'app; se Android o Play Protect chiedono conferma, consenti l'installazione da questa fonte e tocca <strong>Installa comunque</strong>.</li>
-<li>Apri Mica Grullo, tocca <strong>Inizia</strong> e segui i permessi un passo alla volta.</li>
-<li>Consenti le <strong>notifiche</strong>, così il verdetto può arrivarti subito.</li>
-<li>Consenti il Bluetooth e scegli il <strong>nome dell'auto o del trasmettitore in auto</strong>: deve spegnersi quando giri la chiave.</li>
-<li>Scegli posizione <strong>Precisa</strong> e poi <strong>Consenti sempre</strong>, così il controllo funziona anche a schermo spento.</li>
-<li>Imposta la batteria su <strong>Senza restrizioni</strong> o <strong>Non ottimizzare</strong>, così Android non blocca l'avviso.</li>
-<li>Fai la prova vera: parcheggia, spegni l'auto, scendi e aspetta circa un minuto; devi ricevere la notifica col verdetto.</li>
+<li>Tocca <strong>Scarica l'app Android</strong>.</li>
+<li>Apri <strong>mica-grullo-2.0.apk</strong> da Download e installa.</li>
+<li>Play Protect: <strong>Altre informazioni > Installa comunque</strong>.</li>
+<li>Apri l'app, tocca <strong>Inizia</strong>.</li>
+<li>Consenti <strong>notifiche</strong>.</li>
+<li>Consenti <strong>Bluetooth</strong> e scegli auto o trasmettitore che si spegne con la chiave.</li>
+<li>Posizione: <strong>Precisa > Consenti sempre</strong>.</li>
+<li>Batteria: <strong>Senza restrizioni</strong>.</li>
+<li>Prova vera: spegni l'auto, aspetta circa 1 minuto, controlla la notifica.</li>
 </ol>
 </div>
 
 <div class="instr-phone" id="instr-iphone">
 <h3 id="instr-iphone-title">3. Configurazione iPhone</h3>
 <ol>
-<li>Siediti in auto, accendi l'auto e aspetta che l'iPhone si colleghi al Bluetooth dell'auto o del trasmettitore.</li>
-<li>Spegni l'auto e controlla in <strong>Impostazioni, Bluetooth</strong> che il dispositivo passi a <strong>Non collegato</strong> entro pochi secondi; se resta collegato, usa un trasmettitore Bluetooth da presa accendisigari senza batteria interna.</li>
-<li>Apri l'app <strong>Comandi Rapidi</strong> e tocca <strong>Automazione</strong> in basso.</li>
-<li>Tocca <strong>Nuova automazione</strong> oppure <strong>+</strong>, poi scegli <strong>Bluetooth</strong>.</li>
-<li>Tocca <strong>Dispositivo</strong>, scegli l'auto o il trasmettitore, togli la spunta da <strong>È collegato</strong> e mettila solo su <strong>Non è collegato</strong>.</li>
-<li>Tocca <strong>Esegui immediatamente</strong>, poi <strong>Avanti</strong> e <strong>Nuova automazione vuota</strong>.</li>
-<li>Aggiungi l'azione <strong>Attendi</strong> e imposta <strong>15 secondi</strong>.</li>
-<li>Aggiungi <strong>Ottieni posizione attuale</strong> e consenti la posizione precisa se l'iPhone la chiede.</li>
-<li>Aggiungi due volte <strong>Ottieni dettagli posizione</strong>: la prima con <strong>Latitudine</strong>, la seconda con <strong>Longitudine</strong>.</li>
-<li>Aggiungi l'azione <strong>Testo</strong>, incolla il modello mostrato nella configurazione guidata e sostituisci le parentesi con le variabili Latitudine e Longitudine.</li>
-<li>Aggiungi l'azione <strong>URL</strong> usando il Testo appena creato.</li>
-<li>Aggiungi <strong>Apri URL</strong> usando quell'URL, poi tocca <strong>Fine</strong> e verifica che l'automazione sia attiva.</li>
+<li>Accendi l'auto, aspetta il collegamento Bluetooth, spegni l'auto.</li>
+<li>Controlla in <strong>Impostazioni > Bluetooth</strong>: deve risultare <strong>Non collegato</strong>.</li>
+<li>Se resta collegato: usa un trasmettitore Bluetooth FM da accendisigari senza batteria interna.</li>
+<li>Apri <strong>Comandi Rapidi > Automazione</strong>.</li>
+<li><strong>Nuova automazione > Bluetooth > Dispositivo</strong>: scegli auto o trasmettitore.</li>
+<li>Spunta solo <strong>Non è collegato</strong>.</li>
+<li>Tocca <strong>Esegui immediatamente > Avanti > Nuova automazione vuota</strong>.</li>
+<li>Aggiungi <strong>Attendi: 15 secondi</strong>.</li>
+<li>Aggiungi <strong>Ottieni posizione attuale</strong> (posizione precisa).</li>
+<li>Aggiungi <strong>Ottieni dettagli posizione > Latitudine</strong>, poi di nuovo <strong>> Longitudine</strong>.</li>
+<li>Aggiungi <strong>Testo</strong>: incolla il modello della configurazione guidata, sostituisci le parentesi con le variabili.</li>
+<li>Aggiungi <strong>URL</strong>, poi <strong>Apri URL</strong>, tocca <strong>Fine</strong>.</li>
 </ol>
 </div>
 
 <h3 id="sec-park">4. Quando parcheggi</h3>
 <ol>
-<li>Parcheggia e spegni l'auto come fai sempre.</li>
-<li>Il Bluetooth dell'auto o del trasmettitore si disconnette dal telefono.</li>
-<li>Il telefono prende la posizione e controlla il tratto di strada più vicino.</li>
-<li>Su Android ricevi una notifica; su iPhone si apre questa pagina, oppure ti viene chiesto di sbloccare il telefono o toccare una notifica.</li>
-<li>Leggi via, verdetto, regola e prossima pulizia prima di allontanarti.</li>
+<li>Spegni l'auto.</li>
+<li>Android: leggi la notifica. iPhone: leggi la pagina che si apre.</li>
+<li>Controlla via, verdetto e prossima pulizia.</li>
 </ol>
 
-<h3 id="sec-colors">5. Significato dei colori</h3>
+<h3 id="sec-colors">5. Colori</h3>
 <ol class="verdictlist">
-<li><span class="dot red"></span><span><strong>Rosso: sposta l'auto ora.</strong> Il divieto per pulizia è in vigore oppure inizia entro 12 ore.</span></li>
-<li><span class="dot yellow"></span><span><strong>Giallo: non lasciarla qui a lungo.</strong> La pulizia è entro 48 ore.</span></li>
-<li><span class="dot green"></span><span><strong>Verde: puoi restare.</strong> Nessuna pulizia in arrivo nelle prossime 48 ore secondo i dati ufficiali.</span></li>
+<li><span class="dot red"></span><span><strong>Rosso: sposta ora.</strong> Divieto in vigore o entro 12 ore.</span></li>
+<li><span class="dot yellow"></span><span><strong>Giallo: non lasciarla a lungo.</strong> Pulizia entro 48 ore.</span></li>
+<li><span class="dot green"></span><span><strong>Verde: puoi restare.</strong> Nessuna pulizia entro 48 ore.</span></li>
 </ol>
 
 <h3 id="sec-noalert">6. Se l'avviso non arriva</h3>
 <ol>
-<li>Aspetta circa un minuto: posizione e controllo possono richiedere un po' di tempo.</li>
-<li>Controlla che il Bluetooth dell'auto o del trasmettitore si sia davvero disconnesso allo spegnimento.</li>
-<li>Su Android riapri Mica Grullo e verifica notifiche, Bluetooth, posizione precisa sempre attiva e batteria senza restrizioni.</li>
-<li>Su iPhone apri Comandi Rapidi, Automazione, e verifica che l'automazione Bluetooth sia attiva, con spunta solo su <strong>Non è collegato</strong> ed <strong>Esegui immediatamente</strong> selezionato.</li>
-<li>Usa intanto il controllo manuale: apri questa pagina e tocca <strong>Ho parcheggiato qui</strong>.</li>
-<li>Confronta sempre il risultato con il cartello della via, soprattutto le prime volte.</li>
+<li>Aspetta circa 1 minuto.</li>
+<li>Controlla disconnessione Bluetooth allo spegnimento.</li>
+<li>Android: verifica notifiche, Bluetooth, posizione sempre, batteria senza restrizioni.</li>
+<li>iPhone: verifica automazione attiva, solo <strong>Non è collegato</strong>, <strong>Esegui immediatamente</strong>.</li>
+<li>Usa <strong>Ho parcheggiato qui</strong> e confronta col cartello.</li>
 </ol>
 
 <h3 id="sec-privacy">7. Privacy e avvertenze</h3>
 <ol>
-<li><strong>Nessun account e nessun tracciamento</strong>: posizione e scelte restano sul tuo telefono e non vengono inviate a server.</li>
-<li>I dati sono quelli ufficiali <strong>Comune di Firenze / Alia</strong>, con licenza CC BY-NC-SA 4.0.</li>
-<li><strong>La segnaletica sul posto prevale sempre</strong>, anche se è temporanea o diversa dai dati.</li>
-<li>Mica Grullo è uno strumento informativo gratuito e <strong>non garantisce</strong> l'assenza di multe o rimozioni.</li>
-<li>In caso di dubbio, guarda il cartello prima di lasciare l'auto.</li>
+<li>Nessun account, nessun tracciamento: dati sul telefono.</li>
+<li>Dati Comune di Firenze / Alia, CC BY-NC-SA 4.0.</li>
+<li><strong>La segnaletica sul posto prevale sempre.</strong> Nessuna garanzia su multe o rimozioni.</li>
 </ol>
 
 <button class="btn" onclick="startGuided()">Inizia la configurazione guidata</button>
@@ -6593,9 +6586,9 @@ function choosePhone(t){try{localStorage.setItem('mica-grullo-phone',t);}catch(e
 function showHow(t){activePhone=(t==='android'||t==='iphone')?t:currentPhone();
  const a=activePhone==='android';
  $('howtitle').textContent='Come funziona su '+(a?'Android':'iPhone');
- $('howintro').textContent='Hai scelto '+(a?'Android':'iPhone')+': qui sotto trovi solo come funziona per il tuo telefono, poi la configurazione guidata passo passo.';
- $('how1').innerHTML=a?'<li>Parcheggia e spegni l\'auto.</li><li>Il Bluetooth dell\'auto o del trasmettitore si disconnette dal telefono.</li><li>L\'app Android se ne accorge da sola, anche a schermo spento.</li><li>Non devi ricordarti niente.</li>':'<li>Parcheggia e spegni l\'auto.</li><li>Il Bluetooth dell\'auto o del trasmettitore si disconnette dall\'iPhone.</li><li>L\'automazione di Comandi Rapidi parte da sola.</li><li>Non devi ricordarti niente.</li>';
- $('how3').innerHTML=a?'<li>Ricevi una notifica col verdetto.</li><li>Rosso: sposta l\'auto ora.</li><li>Giallo: pulizia entro 48 ore, non lasciarla qui a lungo.</li><li>Verde: puoi restare.</li>':'<li>Dopo circa 15 secondi si apre questa pagina col verdetto.</li><li>Se l\'iPhone è bloccato, sbloccalo o tocca la notifica.</li><li>Rosso: sposta l\'auto ora. Giallo: pulizia entro 48 ore. Verde: puoi restare.</li>';
+ $('howintro').textContent='Solo il percorso '+(a?'Android':'iPhone')+'.';
+ $('how1').innerHTML=a?'<li>Bluetooth auto/trasmettitore si disconnette.</li><li>L\'app Android lo rileva, anche a schermo spento.</li>':'<li>Bluetooth auto/trasmettitore si disconnette.</li><li>Comandi Rapidi parte da solo.</li>';
+ $('how3').innerHTML=a?'<li>Ricevi la notifica col verdetto.</li><li>Rosso: sposta ora. Giallo: entro 48 ore. Verde: puoi restare.</li>':'<li>Si apre la pagina col verdetto dopo circa 15 secondi.</li><li>Se bloccato: sblocca o tocca la notifica.</li><li>Rosso: sposta ora. Giallo: entro 48 ore. Verde: puoi restare.</li>';
  $('howstart').textContent='Inizia la configurazione '+(a?'Android':'iPhone');
  show('p-how');}
 function showInstructions(){selectInstructionPhone(savedPhone()||detectedPhone()||'iphone',false);show('p-instructions');}
@@ -6609,130 +6602,88 @@ function selectInstructionPhone(t,save=true){activePhone=(t==='android')?'androi
  $('sec-colors').textContent='5. Significato dei colori';
  $('sec-noalert').textContent='6. Se l\'avviso non arriva';
  $('sec-privacy').textContent='7. Privacy e avvertenze';
- $('picknote').textContent='Stai leggendo le istruzioni per '+(activePhone==='android'?'Android':'iPhone')+'. Per vedere l\'altro percorso, tocca l\'altro pulsante qui sopra.';}
+ $('picknote').textContent='Percorso '+(activePhone==='android'?'Android':'iPhone')+'.';}
 function startGuided(){const t=savedPhone();if(t)startConfig(t);else showPhoneChoice();}
 function reviewConfig(){const t=savedPhone();if(t)startConfig(t);else showPhoneChoice();}
 function updateMainButtons(){const t=savedPhone();
  $('reviewbtn').textContent=t?('Rivedi la configurazione '+(t==='android'?'Android':'iPhone')):'Rivedi la configurazione';}
 const STEPS_IPHONE=[
 ['🚗','Prima verifica in auto',[
- 'Siediti in auto con l\'iPhone in mano.',
- 'Accendi l\'auto e aspetta che l\'iPhone si colleghi al Bluetooth dell\'auto o del trasmettitore.',
- 'Spegni l\'auto e resta seduto.',
- 'Apri Impostazioni, poi Bluetooth.',
- 'Verifica che il nome dell\'auto o del trasmettitore passi a "Non collegato" entro pochi secondi.',
- 'Se resta "Collegato", o la tua auto non ha il Bluetooth, usa un trasmettitore Bluetooth FM da presa accendisigari, senza batteria interna: si spegne con la chiave.']],
+ 'Accendi l\'auto e aspetta il collegamento Bluetooth.',
+ 'Spegni l\'auto.',
+ 'Apri Impostazioni > Bluetooth.',
+ 'Controlla che l\'auto/trasmettitore risulti "Non collegato" entro pochi secondi.',
+ 'Se resta "Collegato", usa un trasmettitore Bluetooth FM da accendisigari senza batteria interna.']],
 ['⚡','Apri Comandi Rapidi',[
- 'Cerca sul telefono l\'app Comandi Rapidi e aprila.',
- 'In basso tocca la parola Automazione.',
- 'Devi vedere una pagina con le automazioni, anche vuota.',
- 'Se non trovi l\'app, scorri verso il basso dalla schermata principale.',
- 'Scrivi Comandi Rapidi nella ricerca e tocca l\'app.']],
-['➕','Crea una nuova automazione',[
- 'Tocca Nuova automazione, oppure il segno + in alto a destra.',
- 'Tocca la voce Bluetooth.',
- 'Se non vedi Bluetooth, scorri l\'elenco verso il basso.',
- 'Devi arrivare alla pagina di scelta del dispositivo Bluetooth.']],
+ 'Apri Comandi Rapidi.',
+ 'Tocca Automazione in basso.',
+ 'Se non trovi l\'app, cercala dalla schermata principale.']],
+['➕','Crea l\'automazione',[
+ 'Tocca Nuova automazione o +.',
+ 'Tocca Bluetooth.',
+ 'Se non lo vedi, scorri l\'elenco.']],
 ['📶','Scegli il dispositivo',[
  'Tocca Dispositivo.',
- 'Scegli il nome della tua auto, oppure il nome del trasmettitore in auto.',
+ 'Scegli auto o trasmettitore.',
  'Togli la spunta da "È collegato".',
- 'Metti la spunta solo su "Non è collegato".',
- 'Devi vedere la spunta solo su "Non è collegato": così il controllo parte quando spegni l\'auto.']],
+ 'Metti la spunta solo su "Non è collegato".']],
 ['▶️','Falla partire da sola',[
  'Tocca "Esegui immediatamente".',
- 'Tocca Avanti in alto a destra.',
- 'Scegli "Nuova automazione vuota".',
- 'Devi vedere una pagina vuota dove aggiungere azioni.',
- 'Se non vedi "Esegui immediatamente", torna indietro di una schermata: è nella stessa pagina della scelta Bluetooth.']],
-['📍','Aggiungi attesa e posizione',[
- 'Tocca Aggiungi azione.',
- 'Cerca Attendi e aggiungila.',
- 'Imposta 15 secondi.',
- 'Tocca di nuovo Aggiungi azione.',
- 'Cerca "Ottieni posizione attuale" e aggiungila.',
- 'Se l\'iPhone chiede la posizione, consenti la posizione precisa.',
- 'Devi vedere le due azioni in quest\'ordine: prima Attendi, poi posizione.']],
-['🧭','Aggiungi latitudine e longitudine',[
- 'Tocca Aggiungi azione.',
- 'Cerca "Ottieni dettagli posizione" e aggiungila.',
- 'Tocca la parola Dettaglio e scegli Latitudine.',
- 'Tocca di nuovo Aggiungi azione e aggiungi ancora "Ottieni dettagli posizione".',
- 'Tocca Dettaglio e scegli Longitudine.',
- 'Devi vedere due azioni: una con Latitudine, una con Longitudine.']],
+ 'Tocca Avanti.',
+ 'Tocca "Nuova automazione vuota".']],
+['📍','Attesa e posizione',[
+ 'Aggiungi azione Attendi: 15 secondi.',
+ 'Aggiungi "Ottieni posizione attuale".',
+ 'Consenti la posizione precisa, se richiesta.']],
+['🧭','Latitudine e longitudine',[
+ 'Aggiungi "Ottieni dettagli posizione" > Latitudine.',
+ 'Aggiungi di nuovo "Ottieni dettagli posizione" > Longitudine.']],
 ['🔗','Incolla l\'indirizzo',[
- 'Tocca Aggiungi azione.',
- 'Cerca Testo e aggiungila.',
- 'Copia il modello qui sotto col pulsante.',
- 'Incolla il modello nella casella Testo.',
- 'Dove vedi [Latitudine], cancella la parentesi e inserisci la variabile Latitudine dalla barra sopra la tastiera.',
- 'Dove vedi [Longitudine], cancella la parentesi e inserisci la variabile Longitudine.',
- 'Devi vedere l\'indirizzo con le due variabili colorate, senza parentesi quadre.']],
+ 'Aggiungi azione Testo.',
+ 'Copia il modello qui sotto e incollalo.',
+ 'Sostituisci [Latitudine] con la variabile Latitudine.',
+ 'Sostituisci [Longitudine] con la variabile Longitudine.',
+ 'Controlla: nessuna parentesi quadra.']],
 ['🌐','Apri la pagina e salva',[
- 'Tocca Aggiungi azione.',
- 'Cerca URL e aggiungila: deve prendere il Testo appena creato.',
- 'Tocca Aggiungi azione.',
- 'Cerca "Apri URL" e aggiungila: deve prendere l\'URL.',
- 'Tocca Fine in alto a destra.',
- 'Devi tornare all\'elenco Automazione e vedere la tua automazione attiva.',
- 'Da ora, quando spegni l\'auto, dopo circa 15 secondi si apre la pagina col verdetto.']]];
+ 'Aggiungi URL: usa il Testo.',
+ 'Aggiungi "Apri URL": usa l\'URL.',
+ 'Tocca Fine.',
+ 'Controlla che l\'automazione sia attiva nell\'elenco.']]];
 const STEPS_ANDROID=[
 ['⬇️','Scarica l\'app',[
- 'Tocca il pulsante giallo "Scarica l\'app Android" qui sotto.',
- 'Devi vedere partire il download del file mica-grullo-2.0.apk.',
- 'Se il browser chiede conferma per scaricare, tocca Scarica comunque.',
- 'A download finito tocca la notifica.',
- 'Oppure apri l\'app File e vai in Download.']],
+ 'Tocca "Scarica l\'app Android".',
+ 'Se richiesto, tocca Scarica comunque.',
+ 'Apri il download dalla notifica o da File > Download.']],
 ['📦','Installa il file',[
- 'Tocca il file mica-grullo-2.0.apk.',
- 'Se Android chiede il permesso di installare da questa fonte, tocca Impostazioni.',
- 'Attiva Consenti e torna indietro.',
- 'Se compare un avviso di Play Protect, tocca "Altre informazioni".',
- 'Tocca "Installa comunque": è normale, perché l\'app non viene dal Play Store.',
- 'Devi vedere alla fine il pulsante Apri.']],
+ 'Tocca mica-grullo-2.0.apk.',
+ 'Se richiesto, consenti l\'installazione da questa fonte.',
+ 'Play Protect: Altre informazioni > Installa comunque.',
+ 'Tocca Apri.']],
 ['👋','Apri e tocca Inizia',[
- 'Apri l\'app dalla schermata principale: icona gialla con carro attrezzi barrato.',
  'Tocca Inizia.',
- 'Scegli il tuo telefono, se l\'app te lo chiede.',
- 'Leggi Come funziona e tocca Avanti.',
- 'Devi arrivare alla prima richiesta di permesso.',
- 'Se perdi il filo, chiudi e riapri l\'app: la configurazione riprende da dove eri.']],
+ 'Scegli il telefono, se richiesto.',
+ 'Tocca Avanti fino alla prima richiesta di permesso.']],
 ['🔔','Consenti le notifiche',[
  'Tocca il pulsante per attivare le notifiche.',
- 'Tocca Consenti nella finestra di Android.',
- 'Devi vedere il segno di spunta o la parola Fatto.',
- 'Se tocchi per sbaglio Non consentire, apri Impostazioni.',
- 'Vai in App, Mica Grullo, Notifiche.',
- 'Attiva Mostra notifiche.']],
+ 'Tocca Consenti.',
+ 'Se hai negato: Impostazioni > App > Mica Grullo > Notifiche > attiva.']],
 ['📶','Scegli auto o trasmettitore',[
- 'Consenti il Bluetooth quando Android lo chiede.',
- 'Scegli dall\'elenco il nome della tua auto, oppure il trasmettitore Bluetooth in auto.',
- 'Deve essere un dispositivo che si spegne quando giri la chiave.',
- 'La disconnessione dice all\'app che hai parcheggiato.',
- 'Se non vedi il nome, accendi l\'auto.',
- 'Aspetta che il telefono si colleghi e riprova.']],
+ 'Consenti il Bluetooth.',
+ 'Scegli auto o trasmettitore che si spegne con la chiave.',
+ 'Se non lo vedi: accendi l\'auto, aspetta il collegamento, riprova.']],
 ['📍','Posizione precisa, sempre',[
- 'Tocca per attivare la posizione.',
  'Scegli Precisa.',
- 'Alla richiesta successiva scegli "Consenti sempre".',
- 'Devi vedere entrambe le scelte attive.',
- 'L\'app deve controllare la via anche a schermo spento, appena scendi dall\'auto.',
- 'La posizione resta sul telefono.',
- 'Se hai scelto solo "Mentre usi l\'app", correggi in Impostazioni, App, Mica Grullo, Autorizzazioni, Posizione.']],
+ 'Scegli "Consenti sempre".',
+ 'Se hai scelto "Mentre usi l\'app": Impostazioni > App > Mica Grullo > Autorizzazioni > Posizione > Consenti sempre.']],
 ['🔋','Batteria senza restrizioni',[
- 'Tocca per aprire le impostazioni batteria.',
- 'Scegli Senza restrizioni, oppure Non ottimizzare.',
- 'Devi vedere l\'app esclusa dal risparmio batteria.',
- 'Così Android non la blocca e l\'avviso arriva subito.',
- 'Se non trovi la voce, cerca Batteria nelle Impostazioni del telefono.',
- 'Poi cerca Mica Grullo.']],
+ 'Apri le impostazioni batteria.',
+ 'Scegli Senza restrizioni o Non ottimizzare.']],
 ['✅','Fai la prova vera',[
- 'Prova il controllo manuale dove parcheggi di solito.',
- 'Confronta il verdetto col cartello.',
- 'Poi fai la prova vera: parcheggia e spegni l\'auto.',
- 'Scendi e aspetta circa un minuto.',
- 'Devi ricevere la notifica col verdetto: rosso, giallo o verde.',
- 'Se non arriva, riapri l\'app e controlla che tutti i permessi siano con la spunta.']]];
+ 'Controllo manuale: confronta verdetto e cartello.',
+ 'Parcheggia e spegni l\'auto.',
+ 'Aspetta circa 1 minuto.',
+ 'Controlla la notifica col verdetto.',
+ 'Se non arriva: riapri l\'app e verifica i permessi.']]];
 
 let step=0,activePhone='iphone';
 function activeSteps(){return activePhone==='android'?STEPS_ANDROID:STEPS_IPHONE;}
@@ -6761,8 +6712,8 @@ function copyTpl(){const t=baseUrl+'?lat=[Latitudine]&lon=[Longitudine]&auto=1&s
 function nextStep(){const steps=activeSteps();
  if(step<steps.length-1){step++;renderStep();}
  else{$('donetext').textContent=activePhone==='android'
-  ?'Da ora, ogni volta che parcheggi e spegni l\'auto, l\'app Android controlla la via e ti manda una notifica col verdetto. Confronta le prime volte il verdetto coi cartelli sul posto.'
-  :'Da ora, ogni volta che parcheggi e spegni l\'auto, dopo una quindicina di secondi ti si apre questa pagina con il verdetto. Se l\'iPhone è bloccato potrebbe chiederti di sbloccarlo o mostrarti una notifica da toccare.';
+  ?'Allo spegnimento ricevi la notifica col verdetto. Prime volte: confronta col cartello.'
+  :'Allo spegnimento si apre il verdetto dopo circa 15 secondi. Prime volte: confronta col cartello.';
   show('p-done');}}
 function prevStep(){if(step>0){step--;renderStep();}else showHow(activePhone);}
 /* ---------- avvio ---------- */
