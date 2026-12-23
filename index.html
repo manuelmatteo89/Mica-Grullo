@@ -34,6 +34,16 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 .choice.suggested{border-color:#F5C542}.choice.selected{border-color:#C62828}
 .badge{display:inline-block;background:#C62828;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:5px 10px;margin-top:12px}
 .badge.soft{background:#f3ecd8;color:#555}
+
+.instructions h3{font-size:23px;margin:26px 0 8px;color:#C62828}
+.instructions ol{margin:8px 0 0;padding-left:30px}
+.instructions li{font-size:17px;line-height:1.5;color:#333;margin:0 0 12px;padding-left:4px}
+.instructions li::marker{font-weight:900;color:#C62828}
+.instructions strong{color:#1c1c1c}
+.verdictlist{list-style:none;padding-left:0!important}
+.verdictlist li{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.dot{flex:0 0 22px;width:22px;height:22px;border-radius:50%;margin-top:2px}
+.dot.red{background:#C62828}.dot.yellow{background:#E8A100}.dot.green{background:#2E7D32}
 </style></head><body><main>
 
 <section class="page" id="p-welcome">
@@ -43,6 +53,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <p class="desc center">Stanco di un sistema che fa cassa sulle dimenticanze invece di aiutare i cittadini? Appena spegni l'auto, l'app controlla la via in cui hai parcheggiato e ti avvisa subito se la pulizia strade è in arrivo. Nessun account, nessun costo: i dati restano sul tuo telefono.</p>
 <div class="spacer"></div>
 <button class="btn" onclick="show('p-how')">Inizia</button>
+<button class="btn secondary" onclick="show('p-instructions')">Istruzioni in lista numerata</button>
 <button class="btn ghost" onclick="show('p-main')">Salta la configurazione</button>
 </section>
 
@@ -106,8 +117,96 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <h2 style="font-size:23px;margin-top:22px">Privacy e avvertenze</h2>
 <p class="small">Nessun account, nessun costo e nessun tracciamento: la posizione e le tue scelte restano sul tuo telefono e non vengono inviate a server. Mica Grullo è uno strumento informativo gratuito basato sui dati ufficiali Comune di Firenze / Alia (CC BY-NC-SA 4.0): la segnaletica sul posto, anche temporanea, prevale sempre e non c'è nessuna garanzia di assenza di multe o rimozioni. In caso di dubbio, guarda il cartello.</p>
 <p class="small">© 2026 Manuel Matteo. Nome Mica Grullo, icona, testi e codice riservati: nessuna licenza di riuso senza permesso scritto.</p>
+<button class="btn secondary" onclick="show('p-instructions')">Istruzioni in lista numerata</button>
 <button class="btn secondary" id="reviewbtn" onclick="startConfig()">Rivedi la configurazione</button>
 <button class="btn ghost" onclick="showPhoneChoice()">Cambia telefono (Android / iPhone)</button>
+</section>
+
+<section class="page instructions" id="p-instructions">
+<h2>Istruzioni in lista numerata</h2>
+<p class="desc">Leggi tutto in una schermata scorrevole. Segui solo la parte del tuo telefono: Android oppure iPhone. La configurazione guidata passo passo resta disponibile con il pulsante Inizia.</p>
+
+<h3>1. Cosa fa Mica Grullo</h3>
+<ol>
+<li><strong>Controlla la via dove parcheggi a Firenze</strong> usando i dati ufficiali Comune di Firenze / Alia sulla pulizia delle strade.</li>
+<li><strong>Ti avvisa quando spegni l'auto</strong>, senza che tu debba ricordarti di registrare la sosta.</li>
+<li><strong>Ti mostra un verdetto semplice</strong>: rosso, giallo o verde, con via, regola e prossima pulizia.</li>
+<li><strong>È gratuita e senza account</strong>: posizione e scelte restano sul tuo telefono.</li>
+</ol>
+
+<h3>2. Scegli il tuo telefono</h3>
+<ol>
+<li>Tocca <strong>Inizia</strong> nella prima schermata.</li>
+<li>Leggi <strong>Come funziona</strong> e tocca <strong>Scegli il tuo telefono</strong>.</li>
+<li>Scegli <strong>Android</strong> se hai un telefono Android, oppure <strong>iPhone</strong> se hai un iPhone.</li>
+<li>Segui una sola configurazione: quella del telefono che hai scelto.</li>
+</ol>
+
+<h3>3. Configurazione Android</h3>
+<ol>
+<li>Tocca <strong>Scarica l'app Android</strong> e aspetta che il download finisca.</li>
+<li>Apri il file <strong>mica-grullo-2.0.apk</strong> da Download e installa l'app; se Android o Play Protect chiedono conferma, consenti l'installazione da questa fonte e tocca <strong>Installa comunque</strong>.</li>
+<li>Apri Mica Grullo, tocca <strong>Inizia</strong> e segui i permessi un passo alla volta.</li>
+<li>Consenti le <strong>notifiche</strong>, così il verdetto può arrivarti subito.</li>
+<li>Consenti il Bluetooth e scegli il <strong>nome dell'auto o del trasmettitore in auto</strong>: deve spegnersi quando giri la chiave.</li>
+<li>Scegli posizione <strong>Precisa</strong> e poi <strong>Consenti sempre</strong>, così il controllo funziona anche a schermo spento.</li>
+<li>Imposta la batteria su <strong>Senza restrizioni</strong> o <strong>Non ottimizzare</strong>, così Android non blocca l'avviso.</li>
+<li>Fai la prova vera: parcheggia, spegni l'auto, scendi e aspetta circa un minuto; devi ricevere la notifica col verdetto.</li>
+</ol>
+
+<h3>4. Configurazione iPhone</h3>
+<ol>
+<li>Siediti in auto, accendi l'auto e aspetta che l'iPhone si colleghi al Bluetooth dell'auto o del trasmettitore.</li>
+<li>Spegni l'auto e controlla in <strong>Impostazioni, Bluetooth</strong> che il dispositivo passi a <strong>Non collegato</strong> entro pochi secondi; se resta collegato, usa un trasmettitore Bluetooth da presa accendisigari senza batteria interna.</li>
+<li>Apri l'app <strong>Comandi Rapidi</strong> e tocca <strong>Automazione</strong> in basso.</li>
+<li>Tocca <strong>Nuova automazione</strong> oppure <strong>+</strong>, poi scegli <strong>Bluetooth</strong>.</li>
+<li>Tocca <strong>Dispositivo</strong>, scegli l'auto o il trasmettitore, togli la spunta da <strong>È collegato</strong> e mettila solo su <strong>Non è collegato</strong>.</li>
+<li>Tocca <strong>Esegui immediatamente</strong>, poi <strong>Avanti</strong> e <strong>Nuova automazione vuota</strong>.</li>
+<li>Aggiungi l'azione <strong>Attendi</strong> e imposta <strong>15 secondi</strong>.</li>
+<li>Aggiungi <strong>Ottieni posizione attuale</strong> e consenti la posizione precisa se l'iPhone la chiede.</li>
+<li>Aggiungi due volte <strong>Ottieni dettagli posizione</strong>: la prima con <strong>Latitudine</strong>, la seconda con <strong>Longitudine</strong>.</li>
+<li>Aggiungi l'azione <strong>Testo</strong>, incolla il modello mostrato nella configurazione guidata e sostituisci le parentesi con le variabili Latitudine e Longitudine.</li>
+<li>Aggiungi l'azione <strong>URL</strong> usando il Testo appena creato.</li>
+<li>Aggiungi <strong>Apri URL</strong> usando quell'URL, poi tocca <strong>Fine</strong> e verifica che l'automazione sia attiva.</li>
+</ol>
+
+<h3>5. Quando parcheggi</h3>
+<ol>
+<li>Parcheggia e spegni l'auto come fai sempre.</li>
+<li>Il Bluetooth dell'auto o del trasmettitore si disconnette dal telefono.</li>
+<li>Il telefono prende la posizione e controlla il tratto di strada più vicino.</li>
+<li>Su Android ricevi una notifica; su iPhone si apre questa pagina, oppure ti viene chiesto di sbloccare il telefono o toccare una notifica.</li>
+<li>Leggi via, verdetto, regola e prossima pulizia prima di allontanarti.</li>
+</ol>
+
+<h3>6. Significato dei colori</h3>
+<ol class="verdictlist">
+<li><span class="dot red"></span><span><strong>Rosso: sposta l'auto ora.</strong> Il divieto per pulizia è in vigore oppure inizia entro 12 ore.</span></li>
+<li><span class="dot yellow"></span><span><strong>Giallo: non lasciarla qui a lungo.</strong> La pulizia è entro 48 ore.</span></li>
+<li><span class="dot green"></span><span><strong>Verde: puoi restare.</strong> Nessuna pulizia in arrivo nelle prossime 48 ore secondo i dati ufficiali.</span></li>
+</ol>
+
+<h3>7. Se l'avviso non arriva</h3>
+<ol>
+<li>Aspetta circa un minuto: posizione e controllo possono richiedere un po' di tempo.</li>
+<li>Controlla che il Bluetooth dell'auto o del trasmettitore si sia davvero disconnesso allo spegnimento.</li>
+<li>Su Android riapri Mica Grullo e verifica notifiche, Bluetooth, posizione precisa sempre attiva e batteria senza restrizioni.</li>
+<li>Su iPhone apri Comandi Rapidi, Automazione, e verifica che l'automazione Bluetooth sia attiva, con spunta solo su <strong>Non è collegato</strong> ed <strong>Esegui immediatamente</strong> selezionato.</li>
+<li>Usa intanto il controllo manuale: apri questa pagina e tocca <strong>Ho parcheggiato qui</strong>.</li>
+<li>Confronta sempre il risultato con il cartello della via, soprattutto le prime volte.</li>
+</ol>
+
+<h3>8. Privacy e avvertenze</h3>
+<ol>
+<li><strong>Nessun account e nessun tracciamento</strong>: posizione e scelte restano sul tuo telefono e non vengono inviate a server.</li>
+<li>I dati sono quelli ufficiali <strong>Comune di Firenze / Alia</strong>, con licenza CC BY-NC-SA 4.0.</li>
+<li><strong>La segnaletica sul posto prevale sempre</strong>, anche se è temporanea o diversa dai dati.</li>
+<li>Mica Grullo è uno strumento informativo gratuito e <strong>non garantisce</strong> l'assenza di multe o rimozioni.</li>
+<li>In caso di dubbio, guarda il cartello prima di lasciare l'auto.</li>
+</ol>
+
+<button class="btn" onclick="showPhoneChoice()">Inizia la configurazione guidata</button>
+<div class="navrow"><button class="btn secondary" onclick="show('p-welcome')">Torna all'inizio</button><button class="btn ghost" onclick="show('p-main')">Vai al controllo</button></div>
 </section>
 </main>
 
