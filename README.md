@@ -2,6 +2,7 @@
 
 Pagina web per la pulizia strade a Firenze: appena spegni l'auto, il telefono controlla la via. Android notifica solo giallo (entro 24 ore) e rosso (divieto in vigore o entro 6 ore); verde = nessuna notifica, nessuna pulizia nelle prossime 24 ore secondo i dati, verdetto in app/storico. iPhone: Comandi Rapidi apre comunque la pagina verdetto, anche se verde.
 
+- Controllo manuale comune Android/iPhone disponibile già nella schermata di scelta telefono (sezione "Controllo manuale" sotto "Controllo automatico"): GPS o ricerca via, verdetto con data/orario, senza completare la configurazione automatica.
 - Dati: dataset ufficiale Comune di Firenze / Alia "Pulizia Strade", licenza CC BY-NC-SA 4.0.
 - Nessun account, nessun costo, nessun tracciamento, nessun dato inviato a server: posizione e scelte restano sul telefono.
 - Strumento informativo gratuito: la segnaletica sul posto, anche temporanea, prevale sempre; nessuna garanzia di assenza di multe o rimozioni.
