@@ -71,7 +71,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <span class="badge soft" id="badge-iphone" style="display:none"></span>
 </button></div>
 <div class="spacer"></div>
-<div class="navrow"><button class="btn secondary" onclick="show('p-welcome')">Indietro</button><button class="btn ghost" onclick="show('p-main')">Salta per ora</button></div>
+<div class="navrow"><button class="btn secondary" onclick="show('p-welcome')">Indietro</button></div>
 </section>
 
 <section class="page" id="p-how">
@@ -83,7 +83,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <div class="spacer"></div>
 <button class="btn" id="howstart" onclick="startConfig(activePhone)">Inizia la configurazione</button>
 <button class="btn secondary" onclick="showInstructions()">Istruzioni in lista numerata</button>
-<div class="navrow"><button class="btn secondary" onclick="showPhoneChoice()">Indietro: cambia telefono</button><button class="btn ghost" onclick="show('p-main')">Salta per ora</button></div>
+<div class="navrow"><button class="btn secondary" onclick="showPhoneChoice()">Indietro: cambia telefono</button></div>
 </section>
 
 <section class="page" id="p-config">
@@ -94,7 +94,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <div id="stepextra"></div>
 <div class="spacer"></div>
 <button class="btn" id="nextbtn" onclick="nextStep()">Avanti</button>
-<div class="navrow"><button class="btn secondary" onclick="prevStep()">Indietro</button><button class="btn ghost" onclick="show('p-main')">Salta per ora</button></div>
+<div class="navrow"><button class="btn secondary" onclick="prevStep()">Indietro</button></div>
 </section>
 
 <section class="page" id="p-done">
@@ -207,7 +207,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 </ol>
 
 <button class="btn" onclick="startGuided()">Inizia la configurazione guidata</button>
-<div class="navrow"><button class="btn secondary" onclick="show('p-welcome')">Torna all'inizio</button><button class="btn ghost" onclick="show('p-main')">Vai al controllo</button></div>
+<div class="navrow"><button class="btn secondary" onclick="show('p-welcome')">Torna all'inizio</button><button class="btn ghost" id="instr-main-btn" style="display:none" onclick="show('p-main')">Vai al controllo</button></div>
 </section>
 </main>
 
@@ -6566,6 +6566,8 @@ function detectedPhone(){const ua=navigator.userAgent||'';
  if(/Android/i.test(ua))return'android';
  return null;}
 function savedPhone(){try{const v=localStorage.getItem('mica-grullo-phone');return(v==='android'||v==='iphone')?v:null;}catch(e){return null;}}
+function configDone(){try{const v=localStorage.getItem('mica-grullo-config-done');return v==='android'||v==='iphone';}catch(e){return false;}}
+function markConfigDone(){try{localStorage.setItem('mica-grullo-config-done',activePhone);}catch(e){}const b=$('instr-main-btn');if(b)b.style.display=configDone()?'block':'none';}
 function currentPhone(){return savedPhone()||detectedPhone()||'iphone';}
 function showPhoneChoice(){const det=detectedPhone(),saved=savedPhone();
  for(const t of['android','iphone']){const card=$('choice-'+t),badge=$('badge-'+t);
@@ -6585,7 +6587,7 @@ function showHow(t){activePhone=(t==='android'||t==='iphone')?t:currentPhone();
  $('how3').innerHTML=a?'<li>Ricevi la notifica col verdetto.</li><li>Rosso: sposta ora. Giallo: entro 48 ore. Verde: puoi restare.</li>':'<li>Si apre la pagina col verdetto dopo circa 15 secondi.</li><li>Se bloccato: sblocca o tocca la notifica.</li><li>Rosso: sposta ora. Giallo: entro 48 ore. Verde: puoi restare.</li>';
  $('howstart').textContent='Inizia la configurazione '+(a?'Android':'iPhone');
  show('p-how');}
-function showInstructions(){selectInstructionPhone(savedPhone()||detectedPhone()||'iphone',false);show('p-instructions');}
+function showInstructions(){selectInstructionPhone(savedPhone()||detectedPhone()||'iphone',false);const b=$('instr-main-btn');if(b)b.style.display=configDone()?'block':'none';show('p-instructions');}
 function selectInstructionPhone(t,save=true){activePhone=(t==='android')?'android':'iphone';
  if(save){try{localStorage.setItem('mica-grullo-phone',activePhone);}catch(e){}updateMainButtons();}
  for(const x of['android','iphone']){$('instr-'+x).style.display=(x===activePhone)?'block':'none';
@@ -6708,7 +6710,7 @@ function nextStep(){const steps=activeSteps();
  else{$('donetext').textContent=activePhone==='android'
   ?'Allo spegnimento ricevi la notifica col verdetto. Prime volte: confronta col cartello.'
   :'Allo spegnimento si apre il verdetto dopo circa 15 secondi. Prime volte: confronta col cartello.';
-  show('p-done');}}
+  markConfigDone();show('p-done');}}
 function prevStep(){if(step>0){step--;renderStep();}else showHow(activePhone);}
 /* ---------- avvio ---------- */
 (function(){const q=new URLSearchParams(location.search);
@@ -6716,5 +6718,6 @@ function prevStep(){if(step>0){step--;renderStep();}else showHow(activePhone);}
  const lat=num(q.get('lat')),lon=num(q.get('lon'));
  if(q.get('auto')==='1'&&isFinite(lat)&&isFinite(lon)){show('p-main');checkAt(lat,lon);}
  else if(q.get('auto')==='1'){show('p-main');manualCheck();}
+ else if(configDone())show('p-main');
  else show('p-welcome');updateMainButtons();})();
 </script></body></html>
