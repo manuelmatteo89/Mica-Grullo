@@ -27,6 +27,7 @@ h1{font-size:44px;margin:16px 0 6px;letter-spacing:-.5px;line-height:1.05}h2{fon
 .fbq{background:#fff;border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 3px 14px rgba(0,0,0,.07)}.fbq h3{margin:0 0 10px;font-size:19px}.fbq label{display:block;padding:10px 12px;border:2px solid #e3d9bd;border-radius:14px;margin:8px 0;font-size:17px}.fbq textarea{width:100%;min-height:96px;border:2px solid #e3d9bd;border-radius:14px;padding:12px;font-size:17px;font-family:inherit}input[type=search]{width:100%;min-height:56px;border:2px solid #e3d9bd;border-radius:16px;padding:14px 16px;font-size:18px;background:#fff}
 .result{width:100%;text-align:left;background:#fff;border:0;border-radius:16px;padding:15px 16px;margin:7px 0;font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer}
 .small{font-size:14px;color:#666;line-height:1.45}.warn{background:#FFF3CD;border-radius:16px;padding:14px 16px;line-height:1.45;margin:12px 0}
+.altcard{border:3px solid #2E7D32;background:#fff;border-radius:22px;padding:18px;margin:10px 0;box-shadow:0 3px 14px rgba(0,0,0,.07)}.altcard h3{margin:2px 0 6px;font-size:21px}.altcard p{margin:0;line-height:1.45;color:#333}.altcard .dist{font-weight:900;color:#2E7D32}.altothers{display:none}.altothers.open{display:block}
 .legend{display:grid;gap:8px;margin:2px 0 14px;text-align:left;padding-left:22px}.legend li{display:flex;gap:10px;align-items:center;border-radius:14px;padding:11px 14px;line-height:1.4;font-size:16px;color:#222}.legend .dot{width:18px;height:18px;border-radius:50%;flex:none}.legend .g{background:#E8F6EC}.legend .g .dot{background:#2E7D32}.legend .y{background:#FFF3D6}.legend .y .dot{background:#E8A100}.legend .r{background:#FDE8E8}.legend .r .dot{background:#C62828}
 .req{background:#FFF3CD;border:2px solid #F5C542;border-radius:18px;padding:14px 18px 14px 42px;line-height:1.5;margin:14px 0 4px;font-size:17px;color:#333;text-align:left}.req li{margin:0 0 8px;padding-left:4px}.req li:last-child{margin-bottom:0}.req li::marker{font-weight:900;color:#C62828}
 code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;font-size:14px}
@@ -6440,7 +6441,7 @@ function loadDataset(){
  const lines=$('dataset').textContent.split('\n');SEGMENTS=[];
  for(const line of lines){if(!line.trim())continue;const p=line.split('\t');if(p.length<6)continue;
   const pts=p[5].split(';').map(s=>{const c=s.split(',');return[parseFloat(c[1]),parseFloat(c[0])];}).filter(a=>isFinite(a[0])&&isFinite(a[1]));
-  if(pts.length)SEGMENTS.push({street:p[0],week:p[1],day:p[2],from:p[3],to:p[4],pts});}
+  if(pts.length){let mnLa=90,mxLa=-90,mnLo=180,mxLo=-180;for(const q of pts){mnLa=Math.min(mnLa,q[0]);mxLa=Math.max(mxLa,q[0]);mnLo=Math.min(mnLo,q[1]);mxLo=Math.max(mxLo,q[1]);}SEGMENTS.push({street:p[0],week:p[1],day:p[2],from:p[3],to:p[4],pts,mnLa,mxLa,mnLo,mxLo});}}
  return SEGMENTS;
 }
 /* ---------- regole (porting da Rules.kt verificato) ---------- */
@@ -6474,7 +6475,7 @@ function nextWindow(r,now){let d=new Date(now);d.setDate(d.getDate()-1);
  const f=new Date(now.getTime()+30*864e5);return[f,new Date(f.getTime()+6*36e5)];}
 function verdict(r,dist,now){const[s,e]=nextWindow(r,now);const inP=now>=s&&now<e;const h=(s-now)/36e5;
  const traffic=(inP||h<=6)?'red':(h<=24?'yellow':'green');
- return{rule:r,dist,start:s,end:e,traffic,inProgress:inP};}
+ return{rule:r,dist,start:s,end:e,traffic,inProgress:inP,now:now};}
 /* ---------- geometria ---------- */
 function distSeg(lat,lon,a,b){const mLat=111320,mLon=111320*Math.cos(lat*Math.PI/180);
  const px=lon*mLon,py=lat*mLat,ax=a[1]*mLon,ay=a[0]*mLat,bx=b[1]*mLon,by=b[0]*mLat;
@@ -6489,21 +6490,63 @@ function nearest(lat,lon,limit){limit=limit||6;const best=new Map();
   if(d>400)continue;const key=seg.street+'|'+seg.week+'|'+seg.day+'|'+seg.from;
   const prev=best.get(key);if(!prev||d<prev.dist)best.set(key,{rule:seg,dist:d});}
  return[...best.values()].sort((x,y)=>x.dist-y.dist).slice(0,limit);}
+function closestSeg(lat,lon,seg){const mLat=111320,mLon=111320*Math.cos(lat*Math.PI/180);
+ const px=lon*mLon,py=lat*mLat;let best={dist:Infinity,lat:lat,lon:lon};const pts=seg.pts;
+ for(let i=0;i<Math.max(1,pts.length-1);i++){const a=pts[i],b=pts[Math.min(i+1,pts.length-1)];
+  const ax=a[1]*mLon,ay=a[0]*mLat,bx=b[1]*mLon,by=b[0]*mLat;
+  const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;let t=l2?((px-ax)*dx+(py-ay)*dy)/l2:0;t=Math.max(0,Math.min(1,t));
+  const cx=ax+t*dx,cy=ay+t*dy,d=Math.hypot(px-cx,py-cy);
+  if(d<best.dist)best={dist:d,lat:cy/mLat,lon:cx/mLon};}
+ return best;}
+/* Alternative vicine: solo tratti noti e verdi; il punto consigliato deve avere
+   tutti i tratti entro 35 m verdi, cosi' non si manda da un rosso all'altro. */
+function alternatives(lat,lon,excludeStreet,now,limit){limit=limit||4;const segs=loadDataset();const cand=[];
+ for(const seg of segs){if(seg.street===excludeStreet)continue;
+  if(lat<seg.mnLa-0.0072||lat>seg.mxLa+0.0072||lon<seg.mnLo-0.010||lon>seg.mxLo+0.010)continue;
+  const c=closestSeg(lat,lon,seg);if(c.dist<40||c.dist>800)continue;
+  const v=verdict(seg,c.dist,now);if(v.traffic!=='green')continue;
+  cand.push({rule:seg,dist:c.dist,lat:c.lat,lon:c.lon,start:v.start,end:v.end});}
+ cand.sort((a,b)=>a.dist-b.dist);
+ const out=[],seen=new Set();
+ for(const c of cand){if(seen.has(c.rule.street))continue;
+  if(out.some(o=>Math.hypot((o.lat-c.lat)*111320,(o.lon-c.lon)*80300)<25))continue;
+  let ok=true,earliest=c.start,earliestEnd=c.end;
+  for(const seg of segs){
+   if(c.lat<seg.mnLa-0.0004||c.lat>seg.mxLa+0.0004||c.lon<seg.mnLo-0.0005||c.lon>seg.mxLo+0.0005)continue;
+   if(closestSeg(c.lat,c.lon,seg).dist>35)continue;
+   const v=verdict(seg,0,now);
+   if(v.traffic!=='green'){ok=false;break;}
+   if(v.start<earliest){earliest=v.start;earliestEnd=v.end;}}
+  if(!ok)continue;
+  seen.add(c.rule.street);out.push({...c,start:earliest,end:earliestEnd});
+  if(out.length>=limit)break;}
+ return out;}
+function mapsUrl(a){return 'https://www.google.com/maps/dir/?api=1&destination='+a.lat.toFixed(6)+','+a.lon.toFixed(6)+'&travelmode=driving';}
+function toggleAlt(id,btn){const el=document.getElementById(id);const open=el.classList.toggle('open');btn.textContent=open?'Nascondi le altre vie vicine':'Altre vie vicine senza pulizia entro 24 ore';}
 /* ---------- verdetto UI ---------- */
 const fmtD=new Intl.DateTimeFormat('it-IT',{weekday:'short',day:'numeric',month:'short'});
 const fmtT=new Intl.DateTimeFormat('it-IT',{hour:'2-digit',minute:'2-digit'});
 function titleCase(s){return s.toLowerCase().replace(/(^|\s|')\S/g,c=>c.toUpperCase());}
-function renderVerdict(v,nearby,target){target=target||'verdictbox';
+function altCard(a,main){const sd=a.start.toDateString()===a.end.toDateString();
+ const when='Prossima pulizia: '+fmtD.format(a.start)+' '+fmtT.format(a.start)+'–'+(sd?fmtT.format(a.end):fmtD.format(a.end)+' '+fmtT.format(a.end));
+ return '<div class="altcard"><h3>'+(main?'🟢 Prova qui vicino':'🟢 '+titleCase(a.rule.street))+'</h3><p>'+(main?'<strong>'+titleCase(a.rule.street)+'</strong> · ':'')+'<span class="dist">circa '+Math.max(10,Math.round(a.dist/10)*10)+' m</span><br>Nessuna pulizia nelle prossime 24 ore secondo i dati.<br>'+when+'</p><a class="btn" href="'+mapsUrl(a)+'" target="_blank" rel="noopener">Apri in Google Maps</a>'+(main?'<p class="small">Controlla sempre il cartello: divieti temporanei, ZTL, strisce blu e posti riservati non sono nei dati di pulizia.</p>':'')+'</div>';}
+function renderVerdict(v,nearby,target,origin){target=target||'verdictbox';
  const head=v.inProgress?'ROSSO — pulizia in corso, sposta l\'auto':v.traffic==='red'?'ROSSO — sposta l\'auto':v.traffic==='yellow'?'GIALLO — pulizia in arrivo':'VERDE — puoi restare';
  const sameDay=v.start.toDateString()===v.end.toDateString();
  const when=v.inProgress?('Divieto in vigore fino alle '+fmtT.format(v.end)+(sameDay?'':' '+fmtD.format(v.end))):('Pulizia: '+fmtD.format(v.start)+' '+fmtT.format(v.start)+'–'+(sameDay?fmtT.format(v.end):fmtD.format(v.end)+' '+fmtT.format(v.end)));
  let html='<div class="verdict '+v.traffic+'"><div class="big">'+head+'</div><p><strong>'+titleCase(v.rule.street)+'</strong>'+(isFinite(v.dist)?' ('+Math.round(v.dist)+' m)':'')+'<br>'+describe(v.rule)+'<br>'+when+'</p></div>';
+ if(v.traffic!=='green'&&origin&&isFinite(origin.lat)&&isFinite(origin.lon)){
+  const alts=alternatives(origin.lat,origin.lon,v.rule.street,v.now||new Date(),4);
+  if(alts.length){html+=altCard(alts[0],true);
+   if(alts.length>1){const oid='alt-others-'+target;
+    html+='<button class="btn secondary" onclick="toggleAlt(\''+oid+'\',this)">Altre vie vicine senza pulizia entro 24 ore</button><div class="altothers" id="'+oid+'">'+alts.slice(1).map(a=>altCard(a,false)).join('')+'</div>';}}
+  else html+='<div class="warn">Nessuna via vicina senza pulizia entro 24 ore trovata entro circa 800 m secondo i dati. Controlla sempre il cartello.</div>';}
  const others=(nearby||[]).slice(1).filter(n=>describe(n.rule)!==describe(v.rule)||n.rule.street!==v.rule.street);
  if(others.length){html+='<h2 style="font-size:20px">Tratti vicini con regole diverse</h2>'+others.map(n=>{const nv=verdict(n.rule,n.dist,new Date());const sd=nv.start.toDateString()===nv.end.toDateString();const nw=nv.inProgress?('Divieto in vigore fino alle '+fmtT.format(nv.end)):('Pulizia: '+fmtD.format(nv.start)+' '+fmtT.format(nv.start)+'–'+(sd?fmtT.format(nv.end):fmtD.format(nv.end)+' '+fmtT.format(nv.end)));return '<div class="card"><div><h3>'+titleCase(n.rule.street)+' <span class="small">('+Math.round(n.dist)+' m)</span></h3><p>'+describe(n.rule)+'<br>'+nw+'</p></div></div>';}).join('');}
  $(target).innerHTML=html;
 }
 function checkAt(lat,lon,target){target=target||'verdictbox';const near=nearest(lat,lon);if(!near.length){$(target).innerHTML='<div class="warn">Nessun tratto di pulizia trovato vicino a questa posizione. Controlla la segnaletica sul posto.</div>';return null;}
- const v=verdict(near[0].rule,near[0].dist,new Date());renderVerdict(v,near,target);return v;}
+ const v=verdict(near[0].rule,near[0].dist,new Date());renderVerdict(v,near,target,{lat:lat,lon:lon});return v;}
 function manualCheck(prefix){const sfx=prefix?('-'+prefix):'';const msg=$('gpsmsg'+sfx);msg.textContent='Cerco la posizione GPS…';
  if(!navigator.geolocation){msg.textContent='GPS non disponibile in questo browser: cerca la via qui sotto.';return;}
  navigator.geolocation.getCurrentPosition(p=>{msg.textContent='Posizione trovata (precisione circa '+Math.round(p.coords.accuracy)+' m).';checkAt(p.coords.latitude,p.coords.longitude,'verdictbox'+sfx);},
@@ -6512,7 +6555,7 @@ function manualCheck(prefix){const sfx=prefix?('-'+prefix):'';const msg=$('gpsms
 function searchStreet(q,prefix){const sfx=prefix?('-'+prefix):'';q=q.trim().toLowerCase();const box=$('results'+sfx);if(q.length<3){box.innerHTML='';return;}
  const seen=new Map();for(const seg of loadDataset()){if(seg.street.toLowerCase().includes(q)){const k=seg.street+'|'+seg.week+'|'+seg.day+'|'+seg.from;if(!seen.has(k))seen.set(k,seg);if(seen.size>=12)break;}}
  box.innerHTML=[...seen.values()].map((s,i)=>'<button class="result" data-i="'+i+'"><strong>'+titleCase(s.street)+'</strong><br><span class="small">'+describe(s)+'</span></button>').join('')||'<p class="small">Nessuna via trovata.</p>';
- box.querySelectorAll('.result').forEach((el,i)=>el.onclick=()=>{const s=[...seen.values()][i];renderVerdict(verdict(s,NaN,new Date()),[],'verdictbox'+sfx);$('verdictbox'+sfx).scrollIntoView({behavior:'smooth',block:'start'});});}
+ box.querySelectorAll('.result').forEach((el,i)=>el.onclick=()=>{const s=[...seen.values()][i];const mp=s.pts[Math.floor(s.pts.length/2)];renderVerdict(verdict(s,NaN,new Date()),[],'verdictbox'+sfx,{lat:mp[0],lon:mp[1]});$('verdictbox'+sfx).scrollIntoView({behavior:'smooth',block:'start'});});}
 /* ---------- scelta telefono e configurazione ---------- */
 const baseUrl=location.href.split('?')[0].split('#')[0];
 function detectedPhone(){const ua=navigator.userAgent||'';
@@ -6562,7 +6605,7 @@ const STEPS_IPHONE=[
 const STEPS_ANDROID=[
 ['⬇️','Scarica e installa',[
  'Tocca "Scarica l\'app Android" qui sotto. Se richiesto, tocca Scarica comunque.',
- 'Apri il download e tocca mica-grullo-2.5.apk.',
+ 'Apri il download e tocca mica-grullo-2.6.apk.',
  'Se richiesto, consenti l\'installazione da questa fonte. Play Protect: Altre informazioni > Installa comunque.',
  'Tocca Apri, poi Inizia.']],
 ['🔔','Notifiche, Bluetooth, auto',[
@@ -6596,13 +6639,13 @@ function renderStep(){const steps=activeSteps(),s=steps[step];
  $('stepextra').innerHTML=extra;}
 
 function downloadApk(){const m=$('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-grullo-2.5.apk.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
+ fetch('mica-grullo-2.6.apk.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
   const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  const a=document.createElement('a');a.href=url;a.download='mica-grullo-2.5.apk';document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=url;a.download='mica-grullo-2.6.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
-  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-grullo-2.5.apk.';
+  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-grullo-2.6.apk.';
  }).catch(()=>{if(m)m.textContent='Download non riuscito: controlla la connessione e riprova.';});}
 function copyTpl(){const t=baseUrl+'?lat=[Latitudine]&lon=[Longitudine]&auto=1&src=iphone';
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Modello copiato. Incollalo nell\'azione Testo e sostituisci le parentesi con le variabili.'));}

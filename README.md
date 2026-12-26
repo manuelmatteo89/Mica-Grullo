@@ -2,11 +2,12 @@
 
 Pagina web per la pulizia strade a Firenze: appena spegni l'auto, il telefono controlla la via. Android notifica solo giallo (entro 24 ore) e rosso (divieto in vigore o entro 6 ore); verde = nessuna notifica, nessuna pulizia nelle prossime 24 ore secondo i dati, verdetto in app/storico. iPhone: Comandi Rapidi apre comunque la pagina verdetto, anche se verde.
 
+- Se il verdetto è giallo o rosso, pagina e app Android mostrano "Prova qui vicino": via vicina senza pulizia entro 24 ore secondo i dati (solo tratti noti e verdi entro circa 800 m), distanza approssimativa, prossima pulizia e pulsante "Apri in Google Maps", più altre vie vicine. Controlla sempre il cartello: divieti temporanei, ZTL, strisce blu e posti riservati non sono nei dati.
 - Controllo manuale comune Android/iPhone disponibile già nella schermata di scelta telefono (sezione "Controllo manuale" sotto "Controllo automatico"): GPS, verdetto con data/orario, senza completare la configurazione automatica.
 - Dati: dataset ufficiale Comune di Firenze / Alia "Pulizia Strade", licenza CC BY-NC-SA 4.0.
 - Nessun account, nessun costo, nessun tracciamento, nessun dato inviato a server: posizione e scelte restano sul telefono.
 - Strumento informativo gratuito: la segnaletica sul posto, anche temporanea, prevale sempre; nessuna garanzia di assenza di multe o rimozioni.
-- Android: dalla pagina, percorso Android, pulsante "Scarica l'app Android" (file mica-grullo-2.5.apk, versione 2.5). iPhone: automatismo con Comandi Rapidi dalla stessa pagina.
+- Android: dalla pagina, percorso Android, pulsante "Scarica l'app Android" (file mica-grullo-2.6.apk, versione 2.6). iPhone: automatismo con Comandi Rapidi dalla stessa pagina.
 
 ## Proprietà
 
