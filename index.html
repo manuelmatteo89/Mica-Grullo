@@ -27,7 +27,7 @@ h1{font-size:44px;margin:16px 0 6px;letter-spacing:-.5px;line-height:1.05}h2{fon
 .fbq{background:#fff;border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 3px 14px rgba(0,0,0,.07)}.fbq h3{margin:0 0 10px;font-size:19px}.fbq label{display:block;padding:10px 12px;border:2px solid #e3d9bd;border-radius:14px;margin:8px 0;font-size:17px}.fbq textarea{width:100%;min-height:96px;border:2px solid #e3d9bd;border-radius:14px;padding:12px;font-size:17px;font-family:inherit}input[type=search]{width:100%;min-height:56px;border:2px solid #e3d9bd;border-radius:16px;padding:14px 16px;font-size:18px;background:#fff}
 .result{width:100%;text-align:left;background:#fff;border:0;border-radius:16px;padding:15px 16px;margin:7px 0;font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer}
 .small{font-size:14px;color:#666;line-height:1.45}.warn{background:#FFF3CD;border-radius:16px;padding:14px 16px;line-height:1.45;margin:12px 0}
-.legend{display:grid;gap:8px;margin:2px 0 14px;text-align:left}.legend div{display:flex;gap:10px;align-items:center;border-radius:14px;padding:11px 14px;line-height:1.4;font-size:16px;color:#222}.legend .dot{width:18px;height:18px;border-radius:50%;flex:none}.legend .g{background:#E8F6EC}.legend .g .dot{background:#2E7D32}.legend .y{background:#FFF3D6}.legend .y .dot{background:#E8A100}.legend .r{background:#FDE8E8}.legend .r .dot{background:#C62828}
+.legend{display:grid;gap:8px;margin:2px 0 14px;text-align:left;padding-left:22px}.legend li{display:flex;gap:10px;align-items:center;border-radius:14px;padding:11px 14px;line-height:1.4;font-size:16px;color:#222}.legend .dot{width:18px;height:18px;border-radius:50%;flex:none}.legend .g{background:#E8F6EC}.legend .g .dot{background:#2E7D32}.legend .y{background:#FFF3D6}.legend .y .dot{background:#E8A100}.legend .r{background:#FDE8E8}.legend .r .dot{background:#C62828}
 .req{background:#FFF3CD;border:2px solid #F5C542;border-radius:18px;padding:14px 18px 14px 42px;line-height:1.5;margin:14px 0 4px;font-size:17px;color:#333;text-align:left}.req li{margin:0 0 8px;padding-left:4px}.req li:last-child{margin-bottom:0}.req li::marker{font-weight:900;color:#C62828}
 code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;font-size:14px}
 .navrow{display:flex;gap:10px}.navrow .btn{flex:1}
@@ -53,11 +53,11 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <h1 class="center">Mica Grullo</h1>
 <p class="sub center">Avviso pulizia strade e divieti di sosta</p>
 <p class="desc center">Appena spegni l'auto, controlla la via e ti avvisa solo se la pulizia strade è entro 24 ore.</p>
-<div class="legend" aria-label="Legenda dei colori">
-<div class="g"><span class="dot"></span><span><strong>Verde</strong> — nessuna pulizia nelle prossime 24 ore. Puoi lasciare l'auto.</span></div>
-<div class="y"><span class="dot"></span><span><strong>Giallo</strong> — pulizia entro 24 ore. Spostala prima dell'orario indicato.</span></div>
-<div class="r"><span class="dot"></span><span><strong>Rosso</strong> — pulizia entro 6 ore. Spostala subito.</span></div>
-</div>
+<ul class="legend" aria-label="Legenda dei colori">
+<li class="g"><span class="dot"></span><span><strong>Verde</strong> — nessuna pulizia nelle prossime 24 ore. Puoi lasciare l'auto.</span></li>
+<li class="y"><span class="dot"></span><span><strong>Giallo</strong> — pulizia entro 24 ore. Spostala prima dell'orario indicato.</span></li>
+<li class="r"><span class="dot"></span><span><strong>Rosso</strong> — pulizia entro 6 ore. Spostala subito.</span></li>
+</ul>
 <ol class="req"><li><strong>Configuri una volta</strong> il telefono.</li><li><strong>Spegni l'auto</strong>: il controllo parte da solo.</li><li><strong>Ricevi l'avviso</strong> solo se serve spostarla.</li></ol>
 <div class="spacer"></div>
 <button class="btn" onclick="showPhoneChoice()">Inizia</button>
@@ -6562,7 +6562,7 @@ const STEPS_IPHONE=[
 const STEPS_ANDROID=[
 ['⬇️','Scarica e installa',[
  'Tocca "Scarica l\'app Android" qui sotto. Se richiesto, tocca Scarica comunque.',
- 'Apri il download e tocca mica-grullo-2.4.apk.',
+ 'Apri il download e tocca mica-grullo-2.5.apk.',
  'Se richiesto, consenti l\'installazione da questa fonte. Play Protect: Altre informazioni > Installa comunque.',
  'Tocca Apri, poi Inizia.']],
 ['🔔','Notifiche, Bluetooth, auto',[
@@ -6596,13 +6596,13 @@ function renderStep(){const steps=activeSteps(),s=steps[step];
  $('stepextra').innerHTML=extra;}
 
 function downloadApk(){const m=$('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-grullo-2.4.apk.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
+ fetch('mica-grullo-2.5.apk.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
   const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  const a=document.createElement('a');a.href=url;a.download='mica-grullo-2.4.apk';document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=url;a.download='mica-grullo-2.5.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
-  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-grullo-2.4.apk.';
+  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-grullo-2.5.apk.';
  }).catch(()=>{if(m)m.textContent='Download non riuscito: controlla la connessione e riprova.';});}
 function copyTpl(){const t=baseUrl+'?lat=[Latitudine]&lon=[Longitudine]&auto=1&src=iphone';
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Modello copiato. Incollalo nell\'azione Testo e sostituisci le parentesi con le variabili.'));}
