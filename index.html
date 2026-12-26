@@ -24,7 +24,7 @@ h1{font-size:44px;margin:16px 0 6px;letter-spacing:-.5px;line-height:1.05}h2{fon
 .verdict{border-radius:26px;padding:24px 20px;color:#fff;text-align:center;margin:14px 0}
 .verdict.red{background:#C62828}.verdict.yellow{background:#E8A100;color:#1c1c1c}.verdict.green{background:#2E7D32}
 .verdict .big{font-size:34px;font-weight:900;line-height:1.15}.verdict p{font-size:18px;line-height:1.45;margin:10px 0 0}
-input[type=search]{width:100%;min-height:56px;border:2px solid #e3d9bd;border-radius:16px;padding:14px 16px;font-size:18px;background:#fff}
+.fbq{background:#fff;border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 3px 14px rgba(0,0,0,.07)}.fbq h3{margin:0 0 10px;font-size:19px}.fbq label{display:block;padding:10px 12px;border:2px solid #e3d9bd;border-radius:14px;margin:8px 0;font-size:17px}.fbq textarea{width:100%;min-height:96px;border:2px solid #e3d9bd;border-radius:14px;padding:12px;font-size:17px;font-family:inherit}input[type=search]{width:100%;min-height:56px;border:2px solid #e3d9bd;border-radius:16px;padding:14px 16px;font-size:18px;background:#fff}
 .result{width:100%;text-align:left;background:#fff;border:0;border-radius:16px;padding:15px 16px;margin:7px 0;font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer}
 .small{font-size:14px;color:#666;line-height:1.45}.warn{background:#FFF3CD;border-radius:16px;padding:14px 16px;line-height:1.45;margin:12px 0}
 .legend{display:grid;gap:8px;margin:2px 0 14px;text-align:left}.legend div{display:flex;gap:10px;align-items:center;border-radius:14px;padding:11px 14px;line-height:1.4;font-size:16px;color:#222}.legend .dot{width:18px;height:18px;border-radius:50%;flex:none}.legend .g{background:#E8F6EC}.legend .g .dot{background:#2E7D32}.legend .y{background:#FFF3D6}.legend .y .dot{background:#E8A100}.legend .r{background:#FDE8E8}.legend .r .dot{background:#C62828}
@@ -82,6 +82,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <button class="btn" onclick="manualCheck('phone')">Ho parcheggiato qui — controlla</button>
 <p class="small" id="gpsmsg-phone"></p>
 <button class="btn secondary" onclick="show('p-main')">Cerca una via · Privacy e avvertenze</button>
+<button class="btn secondary" onclick="showFeedback('p-choice')">Dicci come è andata</button>
 </section>
 
 
@@ -125,7 +126,30 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <div id="results"></div>
 <h2 style="font-size:23px;margin-top:22px">Privacy e avvertenze</h2>
 <p class="small">Nessun account, nessun costo e nessun tracciamento: la posizione e le tue scelte restano sul tuo telefono e non vengono inviate a server. Mica Grullo è uno strumento informativo gratuito basato sui dati ufficiali Comune di Firenze / Alia (CC BY-NC-SA 4.0): la segnaletica sul posto, anche temporanea, prevale sempre e non c'è nessuna garanzia di assenza di multe o rimozioni. In caso di dubbio, guarda il cartello.</p>
+<button class="btn secondary" onclick="showFeedback('p-main')">Dicci come è andata</button>
 <p class="small">© 2026 Mica Grullo. Nome, icona, testi e codice riservati: nessuna licenza di riuso senza permesso scritto.</p>
+</section>
+
+<section class="page" id="p-feedback">
+<div class="topbar"><button class="backbtn" id="fb-back" onclick="show('p-choice')" aria-label="Indietro">← Indietro</button></div>
+<h2>Dicci come è andata</h2>
+<p class="desc">Tre risposte veloci. Niente account e niente invio automatico: alla fine copi o condividi tu il testo. Non scrivere nome, telefono, targa o indirizzo di casa.</p>
+<div class="fbq"><h3>1. Il verdetto era giusto rispetto al cartello?</h3>
+<label><input type="radio" name="fb-verdetto" value="Sì, giusto"> Sì, giusto</label>
+<label><input type="radio" name="fb-verdetto" value="No, sbagliato"> No, sbagliato</label>
+<label><input type="radio" name="fb-verdetto" value="Non ho controllato il cartello"> Non ho controllato il cartello</label></div>
+<div class="fbq"><h3>2. Che telefono hai usato?</h3>
+<label><input type="radio" name="fb-telefono" value="Android"> Android</label>
+<label><input type="radio" name="fb-telefono" value="iPhone"> iPhone</label></div>
+<div class="fbq"><h3>3. Ti sei bloccato nella configurazione?</h3>
+<label><input type="radio" name="fb-blocco" value="No, tutto semplice"> No, tutto semplice</label>
+<label><input type="radio" name="fb-blocco" value="Sì, mi sono bloccato"> Sì, mi sono bloccato</label>
+<label><input type="radio" name="fb-blocco" value="Non ho fatto la configurazione"> Non ho fatto la configurazione</label></div>
+<div class="fbq"><h3>Altro da segnalare? Facoltativo</h3>
+<textarea id="fb-note" maxlength="300" placeholder="Es. via e orario del controllo, cosa non era chiaro"></textarea></div>
+<p class="small" id="fb-msg"></p>
+<button class="btn" onclick="shareFeedback()">Condividi il feedback</button>
+<button class="btn secondary" onclick="copyFeedback()">Copia il feedback</button>
 </section>
 
 </main>
@@ -6402,6 +6426,11 @@ LARGO SAN FRANCESCO D'ASSISI	settimane dispari	mercoledì	00:00	06:00	11.26169,4
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+let fbReturn='p-choice';
+function showFeedback(from){fbReturn=from||'p-choice';document.getElementById('fb-back').setAttribute('onclick',"show('"+fbReturn+"')");show('p-feedback');}
+function feedbackText(){const v=n=>{const e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'non risposto'};const note=document.getElementById('fb-note').value.trim();return 'Feedback Mica Grullo\nVerdetto rispetto al cartello: '+v('fb-verdetto')+'\nTelefono: '+v('fb-telefono')+'\nConfigurazione: '+v('fb-blocco')+(note?'\nNote: '+note:'');}
+async function copyFeedback(){const t=feedbackText();try{await navigator.clipboard.writeText(t);document.getElementById('fb-msg').textContent='Feedback copiato. Incollalo dove vuoi inviarlo.';}catch(e){document.getElementById('fb-msg').textContent=t;}}
+async function shareFeedback(){const t=feedbackText();if(navigator.share){try{await navigator.share({title:'Feedback Mica Grullo',text:t});}catch(e){}}else{copyFeedback();}}
 function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);}
 /* ---------- dataset ---------- */
 let SEGMENTS=null;
