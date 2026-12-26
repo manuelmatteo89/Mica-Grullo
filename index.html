@@ -59,6 +59,12 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <div class="r"><span class="dot"></span><span><strong>Rosso</strong> — pulizia entro 6 ore. Spostala subito.</span></div>
 </div>
 <ol class="req"><li><strong>Configuri una volta</strong> il telefono.</li><li><strong>Spegni l'auto</strong>: il controllo parte da solo.</li><li><strong>Ricevi l'avviso</strong> solo se serve spostarla.</li></ol>
+<div class="spacer"></div>
+<button class="btn" onclick="showPhoneChoice()">Inizia</button>
+</section>
+
+<section class="page" id="p-choice">
+<div class="topbar"><button class="backbtn" onclick="show('p-welcome')" aria-label="Indietro">← Indietro</button></div>
 <h2 style="margin-top:26px">Controllo automatico</h2>
 <p class="desc">Scegli il telefono per configurare l'avviso allo spegnimento dell'auto.</p>
 <div class="phonechoices"><button class="choice" id="choice-iphone" onclick="choosePhone('iphone')">
@@ -98,7 +104,7 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 </section>
 
 <section class="page" id="p-main">
-<div class="topbar"><button class="backbtn" onclick="show('p-welcome')" aria-label="Indietro">← Indietro</button></div>
+<div class="topbar"><button class="backbtn" onclick="show('p-choice')" aria-label="Indietro">← Indietro</button></div>
 <div id="verdictbox"></div>
 <button class="btn" onclick="manualCheck()">Ho parcheggiato qui</button>
 <p class="small" id="gpsmsg"></p>
@@ -6482,7 +6488,7 @@ function showPhoneChoice(){const det=detectedPhone(),saved=savedPhone();
   if(saved===t){badge.textContent='Scelta salvata';badge.style.display='inline-block';}
   else if(det===t){badge.textContent='Consigliato per questo telefono';badge.style.display='inline-block';}
   else badge.style.display='none';}
- show('p-welcome');const c=$('choice-android');if(c)c.scrollIntoView({block:'center'});}
+ show('p-choice');}
 function choosePhone(t){try{localStorage.setItem('mica-grullo-phone',t);}catch(e){}
  activePhone=t;startConfig(t);}
 const STEPS_IPHONE=[
@@ -6571,5 +6577,5 @@ function prevStep(){if(step>0){step--;renderStep();}else showPhoneChoice();}
  const lat=num(q.get('lat')),lon=num(q.get('lon'));
  if(q.get('auto')==='1'&&isFinite(lat)&&isFinite(lon)){show('p-main');checkAt(lat,lon);}
  else if(q.get('auto')==='1'){show('p-main');manualCheck();}
- else {showPhoneChoice();window.scrollTo(0,0);}})();
+ else {show('p-welcome');window.scrollTo(0,0);}})();
 </script></body></html>
