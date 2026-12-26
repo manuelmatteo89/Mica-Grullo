@@ -7,7 +7,7 @@ Pagina web per la pulizia strade a Firenze: appena spegni l'auto, il telefono co
 - Dati: dataset ufficiale Comune di Firenze / Alia "Pulizia Strade", licenza CC BY-NC-SA 4.0.
 - Nessun account, nessun costo, nessun tracciamento, nessun dato inviato a server: posizione e scelte restano sul telefono.
 - Strumento informativo gratuito: la segnaletica sul posto, anche temporanea, prevale sempre; nessuna garanzia di assenza di multe o rimozioni.
-- Android: dalla pagina, percorso Android, pulsante "Scarica l'app Android" (file mica-grullo-2.6.apk, versione 2.6). iPhone: automatismo con Comandi Rapidi dalla stessa pagina.
+- Android: dalla pagina, percorso Android, pulsante "Scarica l'app Android" (file mica-grullo-2.7.apk, versione 2.7). iPhone: automatismo con Comandi Rapidi dalla stessa pagina.
 
 ## Proprietà
 
