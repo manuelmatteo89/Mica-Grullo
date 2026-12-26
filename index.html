@@ -62,7 +62,6 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <ol class="req"><li><strong>Configuri una volta</strong> il telefono.</li><li><strong>Spegni l'auto</strong>: il controllo parte da solo.</li><li><strong>Ricevi l'avviso</strong> solo se serve spostarla.</li></ol>
 <div class="spacer"></div>
 <button class="btn" onclick="showPhoneChoice()">Inizia</button>
-<button class="btn secondary" onclick="showFeedback('p-welcome')">Dicci come è andata</button>
 </section>
 
 <section class="page" id="p-choice">
@@ -131,7 +130,6 @@ code{word-break:break-all;background:#f3ecd8;padding:2px 5px;border-radius:6px;f
 <p class="small">Nessun account, nessun costo e nessun tracciamento: la posizione e le tue scelte restano sul tuo telefono e non vengono inviate a server. Mica Grullo è uno strumento informativo gratuito basato sui dati ufficiali Comune di Firenze / Alia (CC BY-NC-SA 4.0): la segnaletica sul posto, anche temporanea, prevale sempre e non c'è nessuna garanzia di assenza di multe o rimozioni. In caso di dubbio, guarda il cartello.</p>
 <p class="small">© 2026 Mica Grullo. Nome, icona, testi e codice riservati: nessuna licenza di riuso senza permesso scritto.</p>
 <div class="spacer"></div>
-<button class="btn secondary" onclick="showFeedback('p-main')">Dicci come è andata</button>
 </section>
 
 <section class="page" id="p-feedback">
@@ -6607,7 +6605,7 @@ const STEPS_IPHONE=[
 const STEPS_ANDROID=[
 ['⬇️','Scarica e installa',[
  'Tocca "Scarica l\'app Android" qui sotto. Se richiesto, tocca Scarica comunque.',
- 'Apri il download e tocca mica-grullo-2.7.apk.',
+ 'Apri il download e tocca mica-grullo-2.8.apk.',
  'Se richiesto, consenti l\'installazione da questa fonte. Play Protect: Altre informazioni > Installa comunque.',
  'Tocca Apri, poi Inizia.']],
 ['🔔','Notifiche, Bluetooth, auto',[
@@ -6641,13 +6639,13 @@ function renderStep(){const steps=activeSteps(),s=steps[step];
  $('stepextra').innerHTML=extra;}
 
 function downloadApk(){const m=$('dlmsg');if(m)m.textContent='Preparo il download…';
- fetch('mica-grullo-2.7.apk.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
+ fetch('mica-grullo-2.8.apk.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
   const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  const a=document.createElement('a');a.href=url;a.download='mica-grullo-2.7.apk';document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=url;a.download='mica-grullo-2.8.apk';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
-  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-grullo-2.7.apk.';
+  if(m)m.textContent='Download avviato: tocca la notifica o apri File, Download, e tocca mica-grullo-2.8.apk.';
  }).catch(()=>{if(m)m.textContent='Download non riuscito: controlla la connessione e riprova.';});}
 function copyTpl(){const t=baseUrl+'?lat=[Latitudine]&lon=[Longitudine]&auto=1&src=iphone';
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Modello copiato. Incollalo nell\'azione Testo e sostituisci le parentesi con le variabili.'));}
